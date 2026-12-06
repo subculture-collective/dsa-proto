@@ -1,6 +1,6 @@
 # Add this site block to the Almaz Caddyfile after confirming the hostname.
 # Current Almaz Caddyfile path from the Almaz runbook:
-# /opt/server/management/config/caddy/Caddyfile
+# /srv/apps/management/config/caddy/Caddyfile
 
 http://dsaslate.us {
   redir https://demo.dsaslate.us{uri} 308
