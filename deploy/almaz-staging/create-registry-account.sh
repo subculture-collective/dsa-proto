@@ -1,9 +1,9 @@
 #!/usr/bin/env sh
 set -eu
 
-pds_url="${PDS_PUBLIC_URL:-https://pds-staging.dsaslate.us}"
-handle="${REGISTRY_HANDLE:-registry.pds-staging.dsaslate.us}"
-email="${REGISTRY_EMAIL:-registry@dsaslate.us}"
+pds_url="${PDS_PUBLIC_URL:-https://pds-staging.dsaslate.com}"
+handle="${REGISTRY_HANDLE:-registry.pds-staging.dsaslate.com}"
+email="${REGISTRY_EMAIL:-registry@dsaslate.com}"
 secret_dir="${1:-deploy/almaz-staging/secrets}"
 password_file="$secret_dir/registry-account-password"
 session_file="$secret_dir/registry-account.json"

@@ -19,7 +19,7 @@ Deploy the provisional AT Protocol PDS, Tap, AppView, Postgres, and Events clien
 - Compose root: an isolated checkout deployed as the `dsa-slate-foundation-staging` Compose project
 - Docker networks: `dsaslate_staging_edge` plus an internal-only staging private network
 - Host ports: loopback-only API, PDS, and web ports for monitoring and recovery
-- Public routes: `pds-staging.dsaslate.us`, `api-staging.dsaslate.us`, and `app-staging.dsaslate.us` through the existing named Cloudflare Tunnel to `http://caddy:80`
+- Public routes: `pds-staging.dsaslate.com`, `api-staging.dsaslate.com`, and `app-staging.dsaslate.com` through the existing named Cloudflare Tunnel to `http://caddy:80`
 
 ## State and dependencies
 

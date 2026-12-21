@@ -19,9 +19,9 @@ fi
 
 if [ ! -f "$secret_dir/pds.env" ]; then
   printf '%s\n' \
-    'PDS_HOSTNAME=pds-staging.dsaslate.us' \
+    'PDS_HOSTNAME=pds-staging.dsaslate.com' \
     'PDS_PORT=3000' \
-    'PDS_SERVICE_HANDLE_DOMAINS=.pds-staging.dsaslate.us' \
+    'PDS_SERVICE_HANDLE_DOMAINS=.pds-staging.dsaslate.com' \
     'PDS_DATA_DIRECTORY=/pds' \
     'PDS_BLOBSTORE_DISK_LOCATION=/pds/blocks' \
     'PDS_DID_PLC_URL=https://plc.directory' \
@@ -38,7 +38,7 @@ if [ ! -f "$secret_dir/tap.env" ]; then
   printf '%s\n' \
     "TAP_ADMIN_PASSWORD=$(openssl rand -hex 32)" \
     'TAP_PLC_URL=https://plc.directory' \
-    'TAP_RELAY_URL=https://pds-staging.dsaslate.us' \
+    'TAP_RELAY_URL=https://pds-staging.dsaslate.com' \
     > "$secret_dir/tap.env"
 fi
 

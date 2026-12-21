@@ -6,15 +6,9 @@ import tempfile
 from pathlib import Path
 
 HOSTNAMES = (
-    "pds-staging.dsaslate.us",
-    "api-staging.dsaslate.us",
-    "app-staging.dsaslate.us",
-)
-LEGACY_HOSTNAMES = (
-    "pds.staging.dsaslate.us",
-    "*.pds.staging.dsaslate.us",
-    "api.staging.dsaslate.us",
-    "app.staging.dsaslate.us",
+    "pds-staging.dsaslate.com",
+    "api-staging.dsaslate.com",
+    "app-staging.dsaslate.com",
 )
 
 
@@ -23,12 +17,8 @@ def main() -> int:
         raise SystemExit("usage: install-tunnel-routes.py /path/to/cloudflared/config.yml")
     path = Path(sys.argv[1])
     text = path.read_text()
-    for hostname in LEGACY_HOSTNAMES:
-        text = text.replace(f'  - hostname: "{hostname}"\n    service: http://caddy:80\n', "")
-        text = text.replace(f'  - hostname: {hostname}\n    service: http://caddy:80\n', "")
     missing = [hostname for hostname in HOSTNAMES if f'hostname: {hostname}' not in text and f'hostname: "{hostname}"' not in text]
-    original = path.read_text()
-    if not missing and text == original:
+    if not missing:
         print("DSA Slate tunnel routes already present")
         return 0
     marker = "  - service: http_status:404"

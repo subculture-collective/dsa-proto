@@ -49,11 +49,11 @@ services:
     environment:
       NODE_ENV: production
       PORT: 8080
-      CORS_ORIGIN: https://app-staging.dsaslate.us
-      APP_PUBLIC_URL: https://app-staging.dsaslate.us
-      OAUTH_HANDLE_RESOLVER: https://pds-staging.dsaslate.us
+      CORS_ORIGIN: https://app-staging.dsaslate.com
+      APP_PUBLIC_URL: https://app-staging.dsaslate.com
+      OAUTH_HANDLE_RESOLVER: https://pds-staging.dsaslate.com
       OAUTH_PDS_INTERNAL_URL: http://pds:3000
-      OAUTH_SERVICE_DID: did:web:api-staging.dsaslate.us
+      OAUTH_SERVICE_DID: did:web:api-staging.dsaslate.com
       OAUTH_HANDOFF_RETURN_ORIGINS: ${OAUTH_HANDOFF_RETURN_ORIGINS:-}
       OAUTH_IDENTITY_RETURN_ORIGINS: ${OAUTH_IDENTITY_RETURN_ORIGINS:-}
       OAUTH_ENCRYPTION_KEY_FILE: /run/secrets/oauth_encryption_key
@@ -94,7 +94,7 @@ services:
       context: ../..
       dockerfile: web/Dockerfile
       args:
-        VITE_API_URL: https://api-staging.dsaslate.us
+        VITE_API_URL: https://api-staging.dsaslate.com
         VITE_DEMO_READ_ONLY: "false"
         VITE_FOUNDATION_V1: "true"
     ports:
