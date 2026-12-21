@@ -169,6 +169,31 @@ describe('foundation XRPC and REST contracts', () => {
     await expect(expected.json()).resolves.toEqual({ contractVersion: 'v1', error: 'invalid_request' });
   });
 
+  it('logs unexpected identity errors with the request ID and OAuth code but no request secrets', async () => {
+    const failure = Object.assign(new Error('PDS rejected the grant'), { name: 'OAuthResponseError', error: 'invalid_grant' });
+    const repository = createMemoryRepository();
+    repository.oauthService = { exchangeIdentity: vi.fn().mockRejectedValue(failure) } as unknown as OAuthService;
+    const errorLog = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    try {
+      const origin = await start({}, repository);
+      const secrets = { code: 'c'.repeat(43), verifier: 'v'.repeat(43) };
+      const response = await fetch(`${origin}/oauth/identity/v1/exchange?state=${'s'.repeat(22)}`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-request-id': 'req-identity-1', cookie: 'session=cookie-secret' }, body: JSON.stringify({ ...secrets, audience: 'https://chat.example.test' }) });
+      expect(response.status).toBe(500);
+      await expect(response.json()).resolves.toEqual({ contractVersion: 'v1', error: 'internal_error' });
+      expect(errorLog).toHaveBeenCalledTimes(1);
+      const line = String(errorLog.mock.calls[0][0]);
+      expect(JSON.parse(line)).toMatchObject({ level: 'error', requestId: 'req-identity-1', errorName: 'OAuthResponseError', errorMessage: 'PDS rejected the grant', oauthError: 'invalid_grant' });
+      for (const secret of [secrets.code, secrets.verifier, 's'.repeat(22), 'cookie-secret', 'state=']) expect(line).not.toContain(secret);
+
+      errorLog.mockClear();
+      const expected = await fetch(`${origin}/oauth/identity/v1/exchange`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+      expect(expected.status).toBe(400);
+      expect(errorLog).not.toHaveBeenCalled();
+    } finally {
+      errorLog.mockRestore();
+    }
+  });
+
   it('accepts record content for private review and rejects client authority fields', async () => {
     const submitterDid = 'did:plc:aaaaaaaaaaaaaaaaaaaaaaaa';
     const origin = await start({ ENABLE_REVIEW_SUBMISSIONS: true, authenticateReviewRequest: () => submitterDid });

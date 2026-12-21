@@ -1047,6 +1047,8 @@ async function handleOAuthRoute(req: IncomingMessage, res: ServerResponse<Incomi
       return toJson(res, error.code === 'invalid_request' ? 400 : 401, { contractVersion: 'v1', error: error.code }), true;
     }
     if (url.pathname.startsWith('/oauth/identity/v1/')) {
+      const oauthError = (error as { error?: unknown } | null)?.error;
+      console.error(JSON.stringify({ level: 'error', message: 'identity_request_failed', requestId: String(res.getHeader('x-request-id') ?? ''), errorName: error instanceof Error ? error.name : typeof error, errorMessage: error instanceof Error ? error.message : undefined, ...(typeof oauthError === 'string' ? { oauthError } : {}) }));
       res.setHeader('cache-control', 'no-store'); res.setHeader('referrer-policy', 'no-referrer');
       return toJson(res, 500, { contractVersion: 'v1', error: 'internal_error' }), true;
     }
