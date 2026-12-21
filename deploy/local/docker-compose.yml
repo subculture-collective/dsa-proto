@@ -80,6 +80,7 @@ services:
       ENABLE_REVIEW_SUBMISSIONS: "false"
       PROVISIONAL_ROOT_DID: ${PROVISIONAL_ROOT_DID:-did:plc:dsaslatetempreg234567abc}
       PROVISIONAL_ROOT_DID_FILE: /run/local-root/root.did
+      OAUTH_IDENTITY_RETURN_ORIGINS: ${OAUTH_IDENTITY_RETURN_ORIGINS:-}
     volumes:
       - local-root-state:/run/local-root:ro
     depends_on:

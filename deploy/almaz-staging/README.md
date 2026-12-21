@@ -16,6 +16,11 @@ This is a separate Compose project from `deploy/almaz`, which remains the read-o
 
 Set `OAUTH_HANDOFF_RETURN_ORIGINS` to the comma-separated HTTPS origins allowed
 to receive delegation-management handoffs before recreating the AppView service.
+Set `OAUTH_IDENTITY_RETURN_ORIGINS` the same way to the HTTPS origins of the
+apps that sign members in through the identity-only handoff, such as the forum,
+chat and meetings. Each app's audience and return URI must use one of these
+origins. The two lists are separate, and an empty list rejects every request
+for that flow.
 
 For Almaz's locally managed tunnel configuration, `install-tunnel-routes.py` inserts the three origin routes immediately before the existing catch-all and is idempotent. Back up the live Cloudflared configuration before running it, then restart Cloudflared and verify every pre-existing hostname remains present.
 

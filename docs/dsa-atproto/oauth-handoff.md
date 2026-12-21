@@ -14,8 +14,10 @@ handoff without receiving the AppView browser cookie or ATProto refresh token.
 5. Use the returned bearer once at `/api/v1/delegation-handoff/records` to
    create, update, or delete an `us.dsaslate.temp.authorityDelegation` record.
 
-Return origins are configured through `OAUTH_HANDOFF_RETURN_ORIGINS` as a
-comma-separated HTTPS allowlist. Codes expire after 60 seconds by default;
+The delegation handoff reads its return origins from
+`OAUTH_HANDOFF_RETURN_ORIGINS`, a comma-separated HTTPS allowlist. The
+identity-only handoff below reads `OAUTH_IDENTITY_RETURN_ORIGINS` instead.
+An empty list rejects every request for that flow. Codes expire after 60 seconds by default;
 write bearers expire after five minutes and are consumed on first use. The
 handoff never exposes AppView's browser session or the underlying ATProto OAuth
 session to the external application.
