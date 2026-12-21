@@ -1,0 +1,27 @@
+/*
+ * Tailwind v4 theme for the suite tokens. Import after tailwindcss and tokens.css:
+ *   @import 'tailwindcss';
+ *   @import '@dsaslate/ui/styles.css';
+ *   @import '@dsaslate/ui/theme.css';
+ * `inline` keeps utilities pointing at var(--token), so switching data-theme or
+ * data-mode on the root re-themes them at runtime.
+ */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-text: var(--brand-text);
+  --color-brand-tint: var(--brand-tint);
+  --color-on-brand: var(--on-brand);
+  --color-ok-text: var(--ok-text);
+  --color-ok-tint: var(--ok-tint);
+  --color-warn-text: var(--warn-text);
+  --color-warn-tint: var(--warn-tint);
+  --color-danger-text: var(--danger-text);
+  --color-danger-tint: var(--danger-tint);
+  --font-heading: var(--type-heading);
+  --font-sans: var(--type-body);
+}

@@ -1,0 +1,64 @@
+/* Self-hosted Roboto Slab (variable, Apache-2.0) from node_modules; nothing is fetched remotely. */
+@import '@fontsource-variable/roboto-slab/wght.css';
+@import './tokens.css';
+
+.dsa-suite-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--type-body);
+}
+
+.dsa-suite-header__org {
+  margin: 0;
+  font-family: var(--type-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.dsa-suite-header__nav {
+  flex: 1 1 auto;
+}
+
+.dsa-suite-header__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dsa-suite-header__link {
+  display: inline-block;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.dsa-suite-header__link:hover {
+  color: var(--brand-text);
+}
+
+.dsa-suite-header__link[aria-current='page'] {
+  border-bottom-color: var(--brand-text);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.dsa-suite-header__handle {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.dsa-suite-header a:focus-visible {
+  outline: 2px solid var(--brand-text);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

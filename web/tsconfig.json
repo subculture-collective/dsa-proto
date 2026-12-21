@@ -10,7 +10,8 @@
     "moduleResolution": "Bundler",
     "baseUrl": ".",
     "paths": {
-      "@dsaslate/foundation-client": ["../packages/foundation-client/src/index.ts"]
+      "@dsaslate/foundation-client": ["../packages/foundation-client/src/index.ts"],
+      "@dsaslate/ui": ["../packages/ui/src/index.ts"]
     },
     "strict": true,
     "sourceMap": true,

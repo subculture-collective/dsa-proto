@@ -1,0 +1,76 @@
+/*
+ * Suite tokens. Set data-theme="dsa" and/or data-mode="dark" on the root element
+ * (<html>); with neither, the neutral light theme applies.
+ *
+ * Text and background pairs below meet WCAG AA (4.5:1); tokens.test.ts checks them.
+ * --brand is for large or bold text and shapes only. --line is for borders and
+ * disabled items only (3:1 against --surface).
+ */
+
+/* Neutral theme, light (default) */
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --surface-raised: #f4f4f6;
+  --ink: #1b1b1f;
+  --ink-muted: #55555e;
+  --line: #8a8a94;
+  --brand: #1d4ed8;
+  --brand-text: #1d4ed8;
+  --brand-tint: #dce6fb;
+  --on-brand: #ffffff;
+  --ok-text: #0f6b3a;
+  --ok-tint: #e3f4ea;
+  --warn-text: #8a4b00;
+  --warn-tint: #fbefd9;
+  --danger-text: #b42318;
+  --danger-tint: #fde7e5;
+  --type-heading: 'Roboto Slab Variable', 'Roboto Slab', ui-serif, Georgia, serif;
+  --type-body: Helvetica, 'Helvetica Neue', Arial, system-ui, sans-serif;
+}
+
+/* Neutral theme, dark */
+[data-mode='dark'] {
+  color-scheme: dark;
+  --surface: #131316;
+  --surface-raised: #1e1e23;
+  --ink: #f3f3f5;
+  --ink-muted: #b0b0ba;
+  --line: #7c7c88;
+  --brand: #8fb0ff;
+  --brand-text: #8fb0ff;
+  --brand-tint: #1e2a4a;
+  --on-brand: #131316;
+  --ok-text: #6fd79b;
+  --ok-tint: #12301f;
+  --warn-text: #f2b55a;
+  --warn-tint: #3a2a0c;
+  --danger-text: #ff8b83;
+  --danger-tint: #3f1714;
+}
+
+/* DSA theme, light. Values from the DSA National Design Committee's guide. */
+[data-theme='dsa'] {
+  --surface: #ffffff;
+  --surface-raised: #f6f5f5;
+  --ink: #231f20;
+  --ink-muted: #605c5c;
+  --line: #8c8989;
+  --brand: #ec1f27;
+  --brand-text: #db1d24;
+  --brand-tint: #fef3f3;
+  --on-brand: #ffffff;
+}
+
+/* DSA theme, dark: white text on DSA Black, red text #F04C53. */
+[data-theme='dsa'][data-mode='dark'] {
+  --surface: #231f20;
+  --surface-raised: #231f20;
+  --ink: #ffffff;
+  --ink-muted: #c1c0bf;
+  --line: #8c8989;
+  --brand: #ec1f27;
+  --brand-text: #f04c53;
+  --brand-tint: #2b1a1b;
+  --on-brand: #231f20;
+}

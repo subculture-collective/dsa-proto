@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { buildChapterFixtureEnvelope, buildVerificationFixtureEnvelope, createDefaultChapterDraft, createDefaultVerificationDraft, type ChapterDraft, type VerificationDraft } from './publisher';
 import FoundationEventsApp from './FoundationEventsApp';
+import { AppHeader } from './suite';
 
 export type DirectoryCard = {
   id: string;
@@ -345,27 +346,27 @@ const fallbackActivity: CivicActivityCard[] = [
 // Badge components for consistent UI
 function Badge({ children, color }: { children: ReactNode; color: 'cyan' | 'emerald' | 'amber' | 'violet' | 'sky' | 'fuchsia' | 'slate' }) {
   const colors = {
-    cyan: 'border-cyan-400/40 text-cyan-200',
-    emerald: 'border-emerald-400/40 text-emerald-200',
-    amber: 'border-amber-400/40 text-amber-200',
-    violet: 'border-violet-400/40 text-violet-200',
-    sky: 'border-sky-400/40 text-sky-200',
-    fuchsia: 'border-fuchsia-400/40 text-fuchsia-200',
-    slate: 'border-zinc-600 text-zinc-400',
+    cyan: 'border-brand-text/40 text-brand-text',
+    emerald: 'border-ok-text/40 text-ok-text',
+    amber: 'border-warn-text/40 text-warn-text',
+    violet: 'border-brand-text/40 text-brand-text',
+    sky: 'border-brand-text/40 text-brand-text',
+    fuchsia: 'border-brand-text/40 text-brand-text',
+    slate: 'border-line text-ink-muted',
   };
   return <span className={`rounded-full border px-2.5 py-0.5 text-xs uppercase tracking-wider ${colors[color]}`}>{children}</span>;
 }
 
 function FoundationBadge() {
-  return <span className="rounded-full border border-emerald-400/50 bg-emerald-500/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-emerald-200">Foundation Layer</span>;
+  return <span className="rounded-full border border-ok-text/50 bg-ok-tint px-3 py-1 text-xs font-medium uppercase tracking-wider text-ok-text">Foundation Layer</span>;
 }
 
 function AppLayerBadge() {
-  return <span className="rounded-full border border-violet-400/50 bg-violet-500/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-violet-200">App Layer</span>;
+  return <span className="rounded-full border border-brand-text/50 bg-brand-tint px-3 py-1 text-xs font-medium uppercase tracking-wider text-brand-text">App Layer</span>;
 }
 
 function ReadOnlyBadge() {
-  return <span className="rounded-full border border-amber-400/50 bg-amber-500/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-amber-200">Read-Only Demo</span>;
+  return <span className="rounded-full border border-warn-text/50 bg-warn-tint px-3 py-1 text-xs font-medium uppercase tracking-wider text-warn-text">Read-Only Demo</span>;
 }
 
 export type AppProps = { initialEntities?: DirectoryCard[]; initialOrgChart?: OrgChartPayload; initialRegistryHealth?: RegistryHealthPayload; initialSearch?: string; initialTypeFilter?: 'all' | DirectoryCard['type']; initialResolvedAuthority?: ResolvedRecordAuthority | null };
@@ -555,7 +556,9 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
   }
 
   return (
-    <main className="min-h-screen bg-zinc-950 text-zinc-100">
+    <>
+    <AppHeader />
+    <main className="min-h-screen bg-surface text-ink">
       {/* Hero Section */}
       <section className="mx-auto max-w-7xl px-6 py-12">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
@@ -566,10 +569,10 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
               {demoReadOnly && <ReadOnlyBadge />}
               {foundationV1 && <Badge color="amber">Provisional staging</Badge>}
             </div>
-            <p className="mt-3 max-w-2xl text-lg text-zinc-300">
+            <p className="mt-3 max-w-2xl text-lg text-ink">
               A public foundation-layer dashboard for DSA organizational records. This substrate provides identity, authority, verification, and organizational graph records that other applications build upon.
             </p>
-            <p className="mt-2 text-sm text-amber-300">
+            <p className="mt-2 text-sm text-warn-text">
               {foundationV1 ? 'Every staging record is provisional. Official authority is disabled until formal organizational adoption and stable-namespace activation.' : 'Verification labels are prototype trust metadata only — not real DSA legitimacy or membership proof.'}
             </p>
           </div>
@@ -580,55 +583,55 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
       <section className="mx-auto max-w-7xl px-6 pb-8">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {/* Registry Health Card */}
-          <div className="rounded-xl border border-emerald-400/30 bg-zinc-900/50 p-5">
+          <div className="rounded-xl border border-ok-text/30 bg-surface-raised p-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-400">Registry Health</h2>
+              <h2 className="text-sm font-medium uppercase tracking-wider text-ink-muted">Registry Health</h2>
               <span className={`rounded-full border px-2 py-0.5 text-xs uppercase tracking-wider ${
-                registryHealth.status === 'ok' ? 'border-emerald-400/50 text-emerald-200' : 
-                registryHealth.status === 'warning' ? 'border-amber-400/50 text-amber-200' : 
-                'border-rose-400/50 text-rose-200'
+                registryHealth.status === 'ok' ? 'border-ok-text/50 text-ok-text' : 
+                registryHealth.status === 'warning' ? 'border-warn-text/50 text-warn-text' : 
+                'border-danger-text/50 text-danger-text'
               }`}>{registryHealth.status.toUpperCase()}</span>
             </div>
             <p className="mt-3 text-2xl font-semibold">{registryHealth.totalRecords}</p>
-            <p className="text-sm text-zinc-400">Total records</p>
-            <div className="mt-3 flex gap-4 text-xs text-zinc-500">
+            <p className="text-sm text-ink-muted">Total records</p>
+            <div className="mt-3 flex gap-4 text-xs text-ink-muted">
               <span>{registryHealth.directoryCountsByType.chapter ?? 0} chapters</span>
               <span>{registryHealth.directoryCountsByType.caucus ?? 0} caucuses</span>
             </div>
           </div>
 
           {/* Directory Counts Card */}
-          <div className="rounded-xl border border-cyan-400/30 bg-zinc-900/50 p-5">
-            <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-400">Directory Entities</h2>
+          <div className="rounded-xl border border-brand-text/30 bg-surface-raised p-5">
+            <h2 className="text-sm font-medium uppercase tracking-wider text-ink-muted">Directory Entities</h2>
             <p className="mt-3 text-2xl font-semibold">{totalCount}</p>
-            <p className="text-sm text-zinc-400">Active records</p>
-            <div className="mt-3 flex gap-4 text-xs text-zinc-500">
+            <p className="text-sm text-ink-muted">Active records</p>
+            <div className="mt-3 flex gap-4 text-xs text-ink-muted">
               <span>{chapterCount} chapters</span>
               <span>{caucusCount} caucuses</span>
             </div>
           </div>
 
           {/* Org Units Card */}
-          <div className="rounded-xl border border-violet-400/30 bg-zinc-900/50 p-5">
-            <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-400">Organization Units</h2>
+          <div className="rounded-xl border border-brand-text/30 bg-surface-raised p-5">
+            <h2 className="text-sm font-medium uppercase tracking-wider text-ink-muted">Organization Units</h2>
             <p className="mt-3 text-2xl font-semibold">{orgChart.units.length}</p>
-            <p className="text-sm text-zinc-400">Chart entities</p>
+            <p className="text-sm text-ink-muted">Chart entities</p>
             <div className="mt-3 flex gap-2 flex-wrap">
               {[...new Set(orgChart.units.map(u => u.kind))].slice(0, 3).map(kind => (
-                <span key={kind} className="text-xs text-zinc-500">{orgChartKindLabels[kind] ?? kind}</span>
+                <span key={kind} className="text-xs text-ink-muted">{orgChartKindLabels[kind] ?? kind}</span>
               ))}
             </div>
           </div>
 
           {/* App Layer Records Card */}
-          <div className="rounded-xl border border-amber-400/30 bg-zinc-900/50 p-5">
+          <div className="rounded-xl border border-warn-text/30 bg-surface-raised p-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-400">App-Layer Records</h2>
+              <h2 className="text-sm font-medium uppercase tracking-wider text-ink-muted">App-Layer Records</h2>
               <AppLayerBadge />
             </div>
             <p className="mt-3 text-2xl font-semibold">{statements.length + publications.length + articles.length + events.length + endorsements.length}</p>
-            <p className="text-sm text-zinc-400">Public records</p>
-            <div className="mt-3 flex flex-wrap gap-4 text-xs text-zinc-500">
+            <p className="text-sm text-ink-muted">Public records</p>
+            <div className="mt-3 flex flex-wrap gap-4 text-xs text-ink-muted">
               <span>{statements.length} statements</span>
               <span>{publications.length} Publications</span>
               <span>{articles.length} articles</span>
@@ -641,16 +644,16 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
       {/* Safety/Readiness Panel */}
       {demoReadOnly && (
         <section className="mx-auto max-w-7xl px-6 pb-8">
-          <div className="rounded-xl border border-amber-400/30 bg-amber-500/5 p-5">
+          <div className="rounded-xl border border-warn-text/30 bg-warn-tint p-5">
             <div className="flex items-start gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-amber-400/30 bg-amber-500/10">
-                <svg className="h-5 w-5 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-warn-text/30 bg-warn-tint">
+                <svg className="h-5 w-5 text-warn-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                 </svg>
               </div>
               <div>
-                <h2 className="text-lg font-semibold text-amber-200">Read-Only Public Demo</h2>
-                <p className="mt-1 text-sm text-zinc-300">
+                <h2 className="text-lg font-semibold text-warn-text">Read-Only Public Demo</h2>
+                <p className="mt-1 text-sm text-ink">
                   Publisher controls are disabled. This view only reads curated fixture records. The write gateway is disabled for public access. First writable family (events) is available in staging only.
                 </p>
               </div>
@@ -665,25 +668,25 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
           {/* Left: Directory List */}
           <div className="space-y-4">
             {/* Search and Filters */}
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
+            <div className="rounded-xl border border-line/40 bg-surface-raised p-4">
               <label className="block">
-                <span className="text-sm font-medium text-zinc-400">Search directory</span>
+                <span className="text-sm font-medium text-ink-muted">Search directory</span>
                 <input 
                   aria-label="Search directory" 
                   value={search} 
                   onChange={(event) => setSearch(event.target.value)} 
-                  className="mt-1.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-zinc-100 placeholder-zinc-500" 
+                  className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink placeholder-ink-muted" 
                   placeholder="Names, handles, DIDs, jurisdictions..." 
                 />
               </label>
               <div className="mt-3 grid gap-3 sm:grid-cols-3">
                 <label className="block">
-                  <span className="text-xs text-zinc-500">Type</span>
+                  <span className="text-xs text-ink-muted">Type</span>
                   <select 
                     aria-label="Filter by type" 
                     value={typeFilter} 
                     onChange={(event) => setTypeFilter(event.target.value as typeof typeFilter)} 
-                    className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink"
                   >
                     <option value="all">All types</option>
                     <option value="chapter">Chapter</option>
@@ -693,24 +696,24 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
                   </select>
                 </label>
                 <label className="block">
-                  <span className="text-xs text-zinc-500">State</span>
+                  <span className="text-xs text-ink-muted">State</span>
                   <select 
                     aria-label="Filter by state" 
                     value={stateFilter} 
                     onChange={(event) => setStateFilter(event.target.value)} 
-                    className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink"
                   >
                     <option value="all">All states</option>
                     {chapterStates.map((state) => <option key={state} value={state}>{state}</option>)}
                   </select>
                 </label>
                 <label className="block">
-                  <span className="text-xs text-zinc-500">Chapter kind</span>
+                  <span className="text-xs text-ink-muted">Chapter kind</span>
                   <select
                     aria-label="Filter by chapter kind"
                     value={jurisdictionTypeFilter}
                     onChange={(event) => setJurisdictionTypeFilter(event.target.value)}
-                    className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink"
                   >
                     <option value="all">All kinds</option>
                     <option value="chapter">Chapter</option>
@@ -718,7 +721,7 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
                   </select>
                 </label>
               </div>
-              <p className="mt-3 text-xs text-zinc-500">
+              <p className="mt-3 text-xs text-ink-muted">
                 Showing {visibleEntities.length} of {totalCount} records
               </p>
             </div>
@@ -732,8 +735,8 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
                   onClick={() => setSelectedId(entity.id)}
                   className={`w-full rounded-xl border p-4 text-left transition ${
                     entity.id === selectedEntity?.id 
-                      ? 'border-cyan-400 bg-zinc-900' 
-                      : 'border-zinc-800 bg-zinc-900/30 hover:border-zinc-700'
+                      ? 'border-brand-text bg-surface-raised' 
+                      : 'border-line/40 bg-surface-raised hover:border-line'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
@@ -742,41 +745,41 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
                       <Badge color={entity.type === 'chapter' ? 'cyan' : entity.type === 'caucus' ? 'violet' : 'slate'}>{entity.type}</Badge>
                     </div>
                   </div>
-                  <p className="mt-1.5 text-sm text-zinc-400">{entity.shortName} · {entity.jurisdiction}</p>
+                  <p className="mt-1.5 text-sm text-ink-muted">{entity.shortName} · {entity.jurisdiction}</p>
                   <div className="mt-2 flex items-center gap-2">
                     <Badge color={entity.verificationStatus === 'verified' ? 'emerald' : entity.verificationStatus === 'disputed' ? 'amber' : 'slate'}>{entity.verificationStatus}</Badge>
-                    <span className="text-xs text-zinc-500">{entity.status}</span>
+                    <span className="text-xs text-ink-muted">{entity.status}</span>
                   </div>
                   {entity.type === 'member-affiliation' && (
-                    <p className="mt-2 text-xs text-amber-300">Public prototype member affiliation record; not verified membership.</p>
+                    <p className="mt-2 text-xs text-warn-text">Public prototype member affiliation record; not verified membership.</p>
                   )}
                   {entity.type === 'caucus' && (
-                    <p className="mt-2 text-xs text-amber-300">Mock / prototype caucus or working-group data</p>
+                    <p className="mt-2 text-xs text-warn-text">Mock / prototype caucus or working-group data</p>
                   )}
                 </button>
               ))}
               {!visibleEntities.length && (
-                <div className="rounded-xl border border-dashed border-zinc-700 p-8 text-center">
-                  <p className="text-sm text-zinc-400">No records match your filters.</p>
-                  <p className="mt-1 text-xs text-zinc-500">Try clearing search, type, or state filters.</p>
+                <div className="rounded-xl border border-dashed border-line p-8 text-center">
+                  <p className="text-sm text-ink-muted">No records match your filters.</p>
+                  <p className="mt-1 text-xs text-ink-muted">Try clearing search, type, or state filters.</p>
                 </div>
               )}
             </div>
           </div>
 
           {/* Right: Entity Profile */}
-          <div className="rounded-xl border border-cyan-400/30 bg-zinc-900/50 p-6">
+          <div className="rounded-xl border border-brand-text/30 bg-surface-raised p-6">
             {selectedEntity ? (
               <div>
                 <div className="flex items-center gap-2">
                   <FoundationBadge />
-                  <span className="text-xs uppercase tracking-wider text-zinc-500">Foundation Layer</span>
+                  <span className="text-xs uppercase tracking-wider text-ink-muted">Foundation Layer</span>
                 </div>
                 <h2 className="mt-3 text-2xl font-bold">{selectedEntity.name}</h2>
                 
                 {/* Trust & Status */}
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="self-center text-xs font-medium uppercase tracking-wider text-zinc-500">{foundationV1 ? 'Authority' : 'Trust label'}</span>
+                  <span className="self-center text-xs font-medium uppercase tracking-wider text-ink-muted">{foundationV1 ? 'Authority' : 'Trust label'}</span>
                   <Badge color={selectedEntity.trustLabel === 'official' ? 'emerald' : selectedEntity.trustLabel === 'community-submitted' ? 'violet' : 'slate'}>
                     {selectedEntity.trustLabel}
                   </Badge>
@@ -788,37 +791,37 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
 
                 {/* Key Details */}
                 <dl className="mt-5 grid gap-2 text-sm">
-                  <div className="flex justify-between border-b border-zinc-800 pb-2">
-                    <dt className="text-zinc-500">Handle</dt>
-                    <dd className="font-mono text-cyan-200">{selectedEntity.handle}</dd>
+                  <div className="flex justify-between border-b border-line/40 pb-2">
+                    <dt className="text-ink-muted">Handle</dt>
+                    <dd className="font-mono text-brand-text">{selectedEntity.handle}</dd>
                   </div>
-                  <div className="flex justify-between border-b border-zinc-800 pb-2">
-                    <dt className="text-zinc-500">DID</dt>
-                    <dd className="font-mono text-zinc-300">{selectedEntity.did}</dd>
+                  <div className="flex justify-between border-b border-line/40 pb-2">
+                    <dt className="text-ink-muted">DID</dt>
+                    <dd className="font-mono text-ink">{selectedEntity.did}</dd>
                   </div>
-                  <div className="flex justify-between border-b border-zinc-800 pb-2">
-                    <dt className="text-zinc-500">Collection</dt>
-                    <dd className="text-zinc-300">{selectedEntity.collection}</dd>
+                  <div className="flex justify-between border-b border-line/40 pb-2">
+                    <dt className="text-ink-muted">Collection</dt>
+                    <dd className="text-ink">{selectedEntity.collection}</dd>
                   </div>
-                  <div className="flex justify-between border-b border-zinc-800 pb-2">
-                    <dt className="text-zinc-500">Jurisdiction</dt>
-                    <dd className="text-zinc-300">{selectedEntity.jurisdiction}</dd>
+                  <div className="flex justify-between border-b border-line/40 pb-2">
+                    <dt className="text-ink-muted">Jurisdiction</dt>
+                    <dd className="text-ink">{selectedEntity.jurisdiction}</dd>
                   </div>
                   {selectedEntity.verifiedBy && (
-                    <div className="flex justify-between border-b border-zinc-800 pb-2">
-                      <dt className="text-zinc-500">Verified by</dt>
-                      <dd className="text-emerald-200">{selectedEntity.verifiedBy}</dd>
+                    <div className="flex justify-between border-b border-line/40 pb-2">
+                      <dt className="text-ink-muted">Verified by</dt>
+                      <dd className="text-ok-text">{selectedEntity.verifiedBy}</dd>
                     </div>
                   )}
                 </dl>
 
                 {/* Authority & Status Panel */}
-                <section className="mt-6 rounded-lg border border-zinc-800 bg-zinc-950 p-4">
-                  <h3 className="text-lg font-semibold text-cyan-100">Authority & Status</h3>
+                <section className="mt-6 rounded-lg border border-line/40 bg-surface p-4">
+                  <h3 className="text-lg font-semibold text-brand-text">Authority & Status</h3>
                   {resolvedAuthority ? (
                     <div className="mt-3 space-y-3 text-sm">
                       <div className="flex items-center gap-2">
-                        <span className="text-zinc-500">Authority status:</span>
+                        <span className="text-ink-muted">Authority status:</span>
                         <Badge color={
                           resolvedAuthority.status === 'valid' ? 'emerald' : 
                           resolvedAuthority.status === 'expired' ? 'amber' : 
@@ -827,15 +830,15 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
                         }>{resolvedAuthority.status}</Badge>
                       </div>
                       {resolvedAuthority.record && (
-                        <div className="rounded border border-zinc-800 bg-zinc-900 p-2">
-                          <p className="text-xs text-zinc-500 mb-1">Current record</p>
-                          <p className="font-mono text-xs text-cyan-200 truncate">{resolvedAuthority.record.uri}</p>
+                        <div className="rounded border border-line/40 bg-surface-raised p-2">
+                          <p className="text-xs text-ink-muted mb-1">Current record</p>
+                          <p className="font-mono text-xs text-brand-text truncate">{resolvedAuthority.record.uri}</p>
                         </div>
                       )}
                       {resolvedAuthority.revisions.length > 0 && (
                         <div>
-                          <p className="text-xs text-zinc-500 mb-1">Revisions ({resolvedAuthority.revisions.length})</p>
-                          <ul className="space-y-1 text-xs text-zinc-400">
+                          <p className="text-xs text-ink-muted mb-1">Revisions ({resolvedAuthority.revisions.length})</p>
+                          <ul className="space-y-1 text-xs text-ink-muted">
                             {resolvedAuthority.revisions.map((revision) => (
                               <li key={`${revision.uri}-${revision.cid}`} className="font-mono">{revision.cid}</li>
                             ))}
@@ -843,13 +846,13 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
                         </div>
                       )}
                       {resolvedAuthority.caveats.length > 0 && (
-                        <div className="text-xs text-amber-300">
+                        <div className="text-xs text-warn-text">
                           {resolvedAuthority.caveats.map(caveat => <p key={caveat}>{caveat}</p>)}
                         </div>
                       )}
                     </div>
                   ) : (
-                    <p className="mt-2 text-sm text-zinc-500">No resolver data loaded.</p>
+                    <p className="mt-2 text-sm text-ink-muted">No resolver data loaded.</p>
                   )}
                 </section>
 
@@ -862,12 +865,12 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
                     </div>
                     <div className="mt-3 space-y-2">
                       {relatedActivity.slice(0, 3).map((item) => (
-                        <div key={item.uri} className="rounded-lg border border-zinc-800 bg-zinc-950 p-3">
+                        <div key={item.uri} className="rounded-lg border border-line/40 bg-surface p-3">
                           <div className="flex items-center justify-between">
                             <span className="text-sm font-medium">{item.title}</span>
                             <Badge color={item.type === 'statement' ? 'sky' : item.type === 'event' ? 'amber' : item.type === 'endorsement' ? 'emerald' : 'violet'}>{item.type}</Badge>
                           </div>
-                          <p className="mt-1 text-xs text-zinc-400">{item.actorName} · {new Date(item.date).toLocaleDateString()}</p>
+                          <p className="mt-1 text-xs text-ink-muted">{item.actorName} · {new Date(item.date).toLocaleDateString()}</p>
                         </div>
                       ))}
                     </div>
@@ -876,15 +879,15 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
 
                 {/* Record JSON Preview */}
                 <details className="mt-5">
-                  <summary className="cursor-pointer text-sm text-zinc-500 hover:text-zinc-400">View record JSON</summary>
-                  <pre className="mt-3 overflow-auto rounded-lg border border-zinc-800 bg-zinc-950 p-3 text-xs text-zinc-300 max-h-48">
+                  <summary className="cursor-pointer text-sm text-ink-muted hover:text-ink">View record JSON</summary>
+                  <pre className="mt-3 overflow-auto rounded-lg border border-line/40 bg-surface p-3 text-xs text-ink max-h-48">
                     {JSON.stringify(selectedEntity.record.record, null, 2)}
                   </pre>
                 </details>
               </div>
             ) : (
               <div className="flex h-full items-center justify-center py-12">
-                <p className="text-zinc-500">Select an entity to view details</p>
+                <p className="text-ink-muted">Select an entity to view details</p>
               </div>
             )}
           </div>
@@ -893,15 +896,15 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
 
       {/* Org Graph Explorer */}
       <section className="mx-auto max-w-7xl px-6 pb-8">
-        <div className="rounded-xl border border-emerald-400/30 bg-zinc-900/30 p-6">
+        <div className="rounded-xl border border-ok-text/30 bg-surface-raised p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
               <div className="flex items-center gap-2">
                 <FoundationBadge />
                 <h2 className="text-xl font-bold">Organization Graph Explorer</h2>
               </div>
-              <p className="mt-2 text-sm text-zinc-400">
-                Source-linked public organization chart slice · <a href={orgChart.sourceUrl} className="text-cyan-300 hover:underline">Original chart</a> · {orgChart.updatedLabel}
+              <p className="mt-2 text-sm text-ink-muted">
+                Source-linked public organization chart slice · <a href={orgChart.sourceUrl} className="text-brand-text hover:underline">Original chart</a> · {orgChart.updatedLabel}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -909,7 +912,7 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
                 type="button" 
                 onClick={() => { setOrgChartKindFilter('all'); setOrgChartSelectedUnit(''); }} 
                 className={`rounded-full border px-3 py-1.5 text-xs transition ${
-                  orgChartKindFilter === 'all' ? 'border-emerald-300 bg-emerald-500/10 text-emerald-200' : 'border-zinc-700 text-zinc-400 hover:border-zinc-600'
+                  orgChartKindFilter === 'all' ? 'border-ok-text bg-ok-tint text-ok-text' : 'border-line text-ink-muted hover:border-ink-muted'
                 }`}
               >
                 All
@@ -920,7 +923,7 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
                   type="button" 
                   onClick={() => { setOrgChartKindFilter(kind); setOrgChartSelectedUnit(''); }} 
                   className={`rounded-full border px-3 py-1.5 text-xs transition ${
-                    orgChartKindFilter === kind ? 'border-emerald-300 bg-emerald-500/10 text-emerald-200' : 'border-zinc-700 text-zinc-400 hover:border-zinc-600'
+                    orgChartKindFilter === kind ? 'border-ok-text bg-ok-tint text-ok-text' : 'border-line text-ink-muted hover:border-ink-muted'
                   }`}
                 >
                   {orgChartKindLabels[kind] ?? kind}
@@ -933,8 +936,8 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
             {/* Unit List */}
             <div className="space-y-2 max-h-80 overflow-y-auto pr-2">
               {orgChartUnitsByKind.map(([kind, units]) => (
-                <div key={kind} className="rounded-lg border border-zinc-800 bg-zinc-950 p-3">
-                  <h3 className="text-sm font-medium text-emerald-200">{orgChartKindLabels[kind] ?? kind}</h3>
+                <div key={kind} className="rounded-lg border border-line/40 bg-surface p-3">
+                  <h3 className="text-sm font-medium text-ok-text">{orgChartKindLabels[kind] ?? kind}</h3>
                   <div className="mt-2 space-y-1">
                     {units.map((unit) => (
                       <button
@@ -943,12 +946,12 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
                         onClick={() => setOrgChartSelectedUnit(unit.uri)}
                         className={`w-full rounded border p-2 text-left text-sm transition ${
                           activeOrgUnit?.uri === unit.uri 
-                            ? 'border-cyan-400 bg-zinc-900' 
-                            : 'border-zinc-800 hover:border-zinc-700'
+                            ? 'border-brand-text bg-surface-raised' 
+                            : 'border-line/40 hover:border-line'
                         }`}
                       >
                         <span className="font-medium">{unit.shortName}</span>
-                        <span className="text-zinc-500"> — {unit.name}</span>
+                        <span className="text-ink-muted"> — {unit.name}</span>
                       </button>
                     ))}
                   </div>
@@ -957,27 +960,27 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
             </div>
 
             {/* Unit Details */}
-            <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4">
+            <div className="rounded-lg border border-line/40 bg-surface p-4">
               {activeOrgUnit ? (
                 <div>
                   <h3 className="text-lg font-semibold">{activeOrgUnit.name}</h3>
-                  <p className="text-sm text-zinc-500">{orgChartKindLabels[activeOrgUnit.kind] ?? activeOrgUnit.kind}</p>
-                  <p className="mt-3 text-sm text-zinc-300">{activeOrgUnit.description}</p>
+                  <p className="text-sm text-ink-muted">{orgChartKindLabels[activeOrgUnit.kind] ?? activeOrgUnit.kind}</p>
+                  <p className="mt-3 text-sm text-ink">{activeOrgUnit.description}</p>
                   {activeOrgUnit.website && (
-                    <a href={activeOrgUnit.website} className="mt-2 inline-block text-sm text-cyan-300 hover:underline">Website →</a>
+                    <a href={activeOrgUnit.website} className="mt-2 inline-block text-sm text-brand-text hover:underline">Website →</a>
                   )}
                   
                   <div className="mt-5 grid gap-4">
                     {incomingOrgRelationships.length > 0 && (
                       <div>
-                        <h4 className="text-xs font-medium uppercase tracking-wider text-zinc-500">Incoming ({incomingOrgRelationships.length})</h4>
+                        <h4 className="text-xs font-medium uppercase tracking-wider text-ink-muted">Incoming ({incomingOrgRelationships.length})</h4>
                         <ul className="mt-2 space-y-1">
                           {incomingOrgRelationships.map((rel) => (
-                            <li key={rel.uri} className="rounded border border-zinc-800 bg-zinc-900 p-2 text-xs">
-                              <span className="text-emerald-200">{unitName(rel.subjectUri)}</span>
-                              <span className="text-zinc-500"> {rel.relationship} </span>
-                              <span className="text-cyan-200">{unitName(rel.objectUri)}</span>
-                              <p className="mt-1 text-zinc-400">{rel.description}</p>
+                            <li key={rel.uri} className="rounded border border-line/40 bg-surface-raised p-2 text-xs">
+                              <span className="text-ok-text">{unitName(rel.subjectUri)}</span>
+                              <span className="text-ink-muted"> {rel.relationship} </span>
+                              <span className="text-brand-text">{unitName(rel.objectUri)}</span>
+                              <p className="mt-1 text-ink-muted">{rel.description}</p>
                             </li>
                           ))}
                         </ul>
@@ -985,24 +988,24 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
                     )}
                     {outgoingOrgRelationships.length > 0 && (
                       <div>
-                        <h4 className="text-xs font-medium uppercase tracking-wider text-zinc-500">Outgoing ({outgoingOrgRelationships.length})</h4>
+                        <h4 className="text-xs font-medium uppercase tracking-wider text-ink-muted">Outgoing ({outgoingOrgRelationships.length})</h4>
                         <ul className="mt-2 space-y-1">
                           {outgoingOrgRelationships.map((rel) => (
-                            <li key={rel.uri} className="rounded border border-zinc-800 bg-zinc-900 p-2 text-xs">
-                              <span className="text-emerald-200">{unitName(rel.subjectUri)}</span>
-                              <span className="text-zinc-500"> {rel.relationship} </span>
-                              <span className="text-cyan-200">{unitName(rel.objectUri)}</span>
-                              <p className="mt-1 text-zinc-400">{rel.description}</p>
+                            <li key={rel.uri} className="rounded border border-line/40 bg-surface-raised p-2 text-xs">
+                              <span className="text-ok-text">{unitName(rel.subjectUri)}</span>
+                              <span className="text-ink-muted"> {rel.relationship} </span>
+                              <span className="text-brand-text">{unitName(rel.objectUri)}</span>
+                              <p className="mt-1 text-ink-muted">{rel.description}</p>
                             </li>
                           ))}
                         </ul>
                       </div>
                     )}
                   </div>
-                  <p className="mt-4 text-xs text-amber-300">Prototype caveat: public alignment slice only.</p>
+                  <p className="mt-4 text-xs text-warn-text">Prototype caveat: public alignment slice only.</p>
                 </div>
               ) : (
-                <p className="text-zinc-500">Select a unit to view details</p>
+                <p className="text-ink-muted">Select a unit to view details</p>
               )}
             </div>
           </div>
@@ -1011,18 +1014,18 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
 
       {/* Public Activity Feed */}
       <section className="mx-auto max-w-7xl px-6 pb-8">
-        <div className="rounded-xl border border-violet-400/30 bg-zinc-900/30 p-6">
+        <div className="rounded-xl border border-brand-text/30 bg-surface-raised p-6">
           <div className="flex items-center gap-2">
             <AppLayerBadge />
             <h2 className="text-xl font-bold">Public Activity Feed</h2>
           </div>
-          <p className="mt-2 text-sm text-zinc-400">
+          <p className="mt-2 text-sm text-ink-muted">
             Unified feed of public statements, articles, endorsements, and events from the app layer built on this foundation.
           </p>
 
           <div className="mt-5 grid gap-4 lg:grid-cols-2">
             {activity.map((item) => (
-              <article key={item.uri} className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
+              <article key={item.uri} className="rounded-xl border border-line/40 bg-surface p-4">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="font-semibold">{item.title}</h3>
                   <Badge color={
@@ -1031,8 +1034,8 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
                     item.type === 'endorsement' ? 'emerald' : 'violet'
                   }>{item.type}</Badge>
                 </div>
-                <p className="mt-2 text-sm text-zinc-400">{item.summary}</p>
-                <div className="mt-3 flex items-center gap-3 text-xs text-zinc-500">
+                <p className="mt-2 text-sm text-ink-muted">{item.summary}</p>
+                <div className="mt-3 flex items-center gap-3 text-xs text-ink-muted">
                   <span>{item.actorName}</span>
                   <span>·</span>
                   <span>{new Date(item.date).toLocaleDateString()}</span>
@@ -1048,68 +1051,68 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
       {/* Developer Workbench (only when not read-only) */}
       {!demoReadOnly && !foundationV1 && (
         <section className="mx-auto max-w-7xl px-6 pb-12">
-          <div className="rounded-xl border border-fuchsia-400/30 bg-zinc-900/30 p-6">
+          <div className="rounded-xl border border-brand-text/30 bg-surface-raised p-6">
             <div className="flex items-center gap-2">
-              <span className="rounded-full border border-fuchsia-400/50 bg-fuchsia-500/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-fuchsia-200">Developer</span>
+              <span className="rounded-full border border-brand-text/50 bg-brand-tint px-3 py-1 text-xs font-medium uppercase tracking-wider text-brand-text">Developer</span>
               <h2 className="text-xl font-bold">Local Publisher Workbench</h2>
             </div>
-            <p className="mt-2 text-sm text-zinc-400">
+            <p className="mt-2 text-sm text-ink-muted">
               Local prototype publishing only — creates safe fixture records for the local backend, not real ATProto/PDS publishing or real DSA legitimacy.
             </p>
 
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
               {/* Chapter Publisher */}
-              <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4">
-                <h3 className="text-lg font-semibold text-fuchsia-200">Publish Chapter Fixture</h3>
-                <p className="mt-1 text-xs text-zinc-500">Create a chapter fixture and send to /api/admin/fixtures/ingest</p>
+              <div className="rounded-lg border border-line/40 bg-surface p-4">
+                <h3 className="text-lg font-semibold text-brand-text">Publish Chapter Fixture</h3>
+                <p className="mt-1 text-xs text-ink-muted">Create a chapter fixture and send to /api/admin/fixtures/ingest</p>
                 <form className="mt-4 grid gap-3" onSubmit={publishPrototypeChapter}>
                   {(['name', 'shortName', 'handle', 'did', 'website', 'jurisdictionName', 'jurisdictionState'] as const).map((field) => (
                     <label key={field} className="block">
-                      <span className="text-xs text-zinc-500">{field}</span>
+                      <span className="text-xs text-ink-muted">{field}</span>
                       <input 
                         aria-label={field} 
                         value={draft[field]} 
                         onChange={(event) => setDraft((current) => ({ ...current, [field]: event.target.value }))} 
-                        className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100" 
+                        className="mt-1 w-full rounded-lg border border-line bg-surface-raised px-3 py-2 text-sm text-ink" 
                       />
                     </label>
                   ))}
-                  <button type="submit" className="mt-2 rounded-lg border border-fuchsia-400/50 bg-fuchsia-500/20 px-4 py-2 text-sm font-semibold text-fuchsia-100 hover:bg-fuchsia-500/30">
+                  <button type="submit" className="mt-2 rounded-lg border border-brand-text/50 bg-brand-tint px-4 py-2 text-sm font-semibold text-brand-text hover:border-brand-text">
                     Publish Fixture
                   </button>
                 </form>
                 <details className="mt-3">
-                  <summary className="cursor-pointer text-xs text-zinc-500 hover:text-zinc-400">Preview JSON</summary>
-                  <pre className="mt-2 overflow-auto rounded-lg border border-zinc-800 bg-zinc-900 p-2 text-xs text-zinc-300 max-h-32">
+                  <summary className="cursor-pointer text-xs text-ink-muted hover:text-ink">Preview JSON</summary>
+                  <pre className="mt-2 overflow-auto rounded-lg border border-line/40 bg-surface-raised p-2 text-xs text-ink max-h-32">
                     {JSON.stringify(preview, null, 2)}
                   </pre>
                 </details>
               </div>
 
               {/* Verification Publisher */}
-              <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4">
-                <h3 className="text-lg font-semibold text-cyan-200">Publish Verification Assertion</h3>
-                <p className="mt-1 text-xs text-zinc-500">Create a verification/dispute assertion fixture</p>
-                <p className="mt-1 text-xs text-amber-300">Does not create real DSA legitimacy or membership proof.</p>
+              <div className="rounded-lg border border-line/40 bg-surface p-4">
+                <h3 className="text-lg font-semibold text-brand-text">Publish Verification Assertion</h3>
+                <p className="mt-1 text-xs text-ink-muted">Create a verification/dispute assertion fixture</p>
+                <p className="mt-1 text-xs text-warn-text">Does not create real DSA legitimacy or membership proof.</p>
                 <form className="mt-4 grid gap-3" onSubmit={publishVerificationAssertion}>
                   {(['subjectUri', 'subjectDid', 'issuerDid', 'issuerHandle', 'reason'] as const).map((field) => (
                     <label key={field} className="block">
-                      <span className="text-xs text-zinc-500">{field}</span>
+                      <span className="text-xs text-ink-muted">{field}</span>
                       <input 
                         aria-label={field} 
                         value={verificationDraft[field]} 
                         onChange={(event) => setVerificationDraft((current) => ({ ...current, [field]: event.target.value }))} 
-                        className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100" 
+                        className="mt-1 w-full rounded-lg border border-line bg-surface-raised px-3 py-2 text-sm text-ink" 
                       />
                     </label>
                   ))}
                   <label className="block">
-                    <span className="text-xs text-zinc-500">assertion</span>
+                    <span className="text-xs text-ink-muted">assertion</span>
                     <select 
                       aria-label="assertion" 
                       value={verificationDraft.assertion} 
                       onChange={(event) => setVerificationDraft((current) => ({ ...current, assertion: event.target.value as VerificationDraft['assertion'] }))} 
-                      className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100"
+                      className="mt-1 w-full rounded-lg border border-line bg-surface-raised px-3 py-2 text-sm text-ink"
                     >
                       <option value="verified">verified</option>
                       <option value="disputed">disputed</option>
@@ -1117,13 +1120,13 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
                       <option value="self-declared">self-declared</option>
                     </select>
                   </label>
-                  <button type="submit" className="mt-2 rounded-lg border border-cyan-400/50 bg-cyan-500/20 px-4 py-2 text-sm font-semibold text-cyan-100 hover:bg-cyan-500/30">
+                  <button type="submit" className="mt-2 rounded-lg border border-brand-text/50 bg-brand-tint px-4 py-2 text-sm font-semibold text-brand-text hover:border-brand-text">
                     Publish Assertion
                   </button>
                 </form>
                 <details className="mt-3">
-                  <summary className="cursor-pointer text-xs text-zinc-500 hover:text-zinc-400">Preview JSON</summary>
-                  <pre className="mt-2 overflow-auto rounded-lg border border-zinc-800 bg-zinc-900 p-2 text-xs text-zinc-300 max-h-32">
+                  <summary className="cursor-pointer text-xs text-ink-muted hover:text-ink">Preview JSON</summary>
+                  <pre className="mt-2 overflow-auto rounded-lg border border-line/40 bg-surface-raised p-2 text-xs text-ink max-h-32">
                     {JSON.stringify(verificationPreview, null, 2)}
                   </pre>
                 </details>
@@ -1131,8 +1134,8 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
             </div>
 
             {submitState && (
-              <div className="mt-4 rounded-lg border border-cyan-400/30 bg-cyan-500/5 p-3">
-                <p className="text-sm text-cyan-200">{submitState}</p>
+              <div className="mt-4 rounded-lg border border-brand-text/30 bg-brand-tint p-3">
+                <p className="text-sm text-brand-text">{submitState}</p>
               </div>
             )}
           </div>
@@ -1142,18 +1145,19 @@ function LegacyApp({ initialEntities = fallbackEntities, initialOrgChart = fallb
       {/* Read-only message when demoReadOnly */}
       {demoReadOnly && (
         <section className="mx-auto max-w-7xl px-6 pb-12">
-          <div className="rounded-xl border border-zinc-800 bg-zinc-900/30 p-6">
+          <div className="rounded-xl border border-line/40 bg-surface-raised p-6">
             <div className="flex items-center gap-2">
-              <span className="rounded-full border border-zinc-600 bg-zinc-800 px-3 py-1 text-xs font-medium uppercase tracking-wider text-zinc-400">Developer</span>
-              <h2 className="text-xl font-bold text-zinc-400">Publishing unavailable</h2>
+              <span className="rounded-full border border-line bg-surface-raised px-3 py-1 text-xs font-medium uppercase tracking-wider text-ink-muted">Developer</span>
+              <h2 className="text-xl font-bold text-ink-muted">Publishing unavailable</h2>
             </div>
-            <p className="mt-3 text-sm text-zinc-500">
+            <p className="mt-3 text-sm text-ink-muted">
               Publisher controls are disabled for the public demo. This view only reads curated fixture records.
             </p>
           </div>
         </section>
       )}
     </main>
+    </>
   );
 }
 
