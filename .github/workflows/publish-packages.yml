@@ -1,0 +1,90 @@
+name: Publish packages
+
+# A tag named <package-directory>-v<version>, such as foundation-client-v0.2.1,
+# publishes packages/<package-directory> to the registry in its publishConfig.
+# Pull requests that touch packages/ only build and pack them.
+on:
+  push:
+    tags: ['*-v*']
+  pull_request:
+    paths:
+      - 'packages/**'
+      - '.github/workflows/publish-packages.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pack:
+    name: Pack packages
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.0
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build and pack every package
+        run: |
+          for dir in packages/*/; do
+            pnpm --dir "$dir" pack --pack-destination "$RUNNER_TEMP/packs"
+          done
+          ls -l "$RUNNER_TEMP/packs"
+
+  publish:
+    name: Publish tagged package
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Match the tag to a package and its version
+        id: package
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          dir="${TAG%-v*}"
+          version="${TAG##*-v}"
+          manifest="packages/$dir/package.json"
+          if [ ! -f "$manifest" ]; then
+            echo "::error::Tag $TAG names packages/$dir, which has no package.json"
+            exit 1
+          fi
+          declared="$(jq -r .version "$manifest")"
+          if [ "$declared" != "$version" ]; then
+            echo "::error::Tag $TAG says $version but $manifest has version $declared"
+            exit 1
+          fi
+          echo "dir=packages/$dir" >> "$GITHUB_OUTPUT"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.0
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Publish
+        env:
+          GITEA_NPM_TOKEN: ${{ secrets.GITEA_NPM_TOKEN }}
+        run: |
+          if [ -z "$GITEA_NPM_TOKEN" ]; then
+            echo "::error::Repository secret GITEA_NPM_TOKEN is not set"
+            exit 1
+          fi
+          # Single quotes keep the reference literal; pnpm reads the token from the environment.
+          # shellcheck disable=SC2016
+          echo '//git.subcult.tv/api/packages/subculture-collective/npm/:_authToken=${GITEA_NPM_TOKEN}' >> "$HOME/.npmrc"
+          pnpm --dir "${{ steps.package.outputs.dir }}" publish --no-git-checks

@@ -41,3 +41,19 @@ const identity = await client.exchangeIdentityHandoff({
 State correlation is the consumer's responsibility. Do not log or persist the code, verifier, state, or returned credentials beyond this flow.
 
 Consumers must display provenance, authority, lifecycle, and workflow status separately. In particular, they must never convert an authority result into a client-selected `official` flag.
+
+## Releasing
+
+GitHub Actions publishes this package to the registry in its `publishConfig` when a matching tag is pushed. Pull requests that touch `packages/` only build and pack it.
+
+1. In a pull request, raise `version` in this `package.json` and merge it.
+2. Tag the merge commit on `main` with the package directory and the new version, then push the tag:
+
+   ```sh
+   git tag foundation-client-v0.2.1 <merge-commit>
+   git push origin foundation-client-v0.2.1
+   ```
+
+3. The `Publish packages` workflow refuses a tag whose version differs from `package.json`, then builds and publishes. It needs the repository secret `GITEA_NPM_TOKEN`, a registry token that can write packages for `subculture-collective`.
+
+The tag is the version's immutable release reference.
