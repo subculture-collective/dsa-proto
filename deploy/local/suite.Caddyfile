@@ -1,0 +1,24 @@
+{
+	local_certs
+	skip_install_trust
+	auto_https disable_redirects
+}
+
+pds.slate.localtest.me:9443 {
+	reverse_proxy pds:3000
+}
+
+app.slate.localtest.me:9443 {
+	@backend path /oauth/* /api/* /xrpc/* /health /ready
+	reverse_proxy @backend api:8080
+	reverse_proxy web:80
+}
+
+# Apps from other repositories join the slate-suite network under these names.
+forum.slate.localtest.me:9443 {
+	reverse_proxy forum:8080
+}
+
+meetings.slate.localtest.me:9443 {
+	reverse_proxy meetings-web:8080
+}

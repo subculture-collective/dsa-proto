@@ -1,0 +1,102 @@
+# Overlay for docker-compose.yml: the local Foundation behind an HTTPS gateway
+# that the suite's other apps can sign in against. Use `make suite-up`; see
+# README.md. Only the gateway publishes a host port.
+
+services:
+  gateway:
+    image: caddy:2.11-alpine
+    volumes:
+      - ./suite.Caddyfile:/etc/caddy/Caddyfile:ro
+      - gateway-data:/data
+    ports:
+      - "127.0.0.1:9443:9443"
+    healthcheck:
+      test: ["CMD", "test", "-f", "/data/caddy/pki/authorities/local/root.crt"]
+      interval: 1s
+      timeout: 2s
+      retries: 60
+    networks:
+      public:
+        aliases: &suite-hosts
+          - pds.slate.localtest.me
+          - app.slate.localtest.me
+          - forum.slate.localtest.me
+          - meetings.slate.localtest.me
+      slate-suite:
+        aliases: *suite-hosts
+
+  suite-keys:
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+    command:
+      - node
+      - -e
+      - |
+        const { generateKeyPairSync, randomBytes } = require('node:crypto');
+        const { existsSync, writeFileSync } = require('node:fs');
+        const dir = '/run/suite-keys/';
+        if (!existsSync(dir + 'oauth-private-key.pem')) {
+          const { privateKey } = generateKeyPairSync('ec', { namedCurve: 'P-256' });
+          writeFileSync(dir + 'oauth-private-key.pem', privateKey.export({ type: 'pkcs8', format: 'pem' }), { mode: 0o600 });
+          writeFileSync(dir + 'oauth-encryption-key.base64', randomBytes(32).toString('base64'), { mode: 0o600 });
+        }
+    volumes:
+      - suite-keys:/run/suite-keys
+    network_mode: none
+
+  pds:
+    environment:
+      PDS_HOSTNAME: pds.slate.localtest.me:9443
+      PDS_SERVICE_DID: did:web:pds.slate.localtest.me%3A9443
+      PDS_SERVICE_HANDLE_DOMAINS: .test
+      NODE_EXTRA_CA_CERTS: /gateway/caddy/pki/authorities/local/root.crt
+    volumes:
+      - gateway-data:/gateway:ro
+    ports: !reset []
+    depends_on:
+      gateway:
+        condition: service_healthy
+
+  root-init:
+    environment:
+      NODE_EXTRA_CA_CERTS: /gateway/caddy/pki/authorities/local/root.crt
+    volumes:
+      - gateway-data:/gateway:ro
+
+  api:
+    environment:
+      ENABLE_OAUTH: "true"
+      APP_PUBLIC_URL: https://app.slate.localtest.me:9443
+      CORS_ORIGIN: https://app.slate.localtest.me:9443
+      OAUTH_HANDLE_RESOLVER: https://pds.slate.localtest.me:9443
+      OAUTH_PDS_INTERNAL_URL: http://pds:3000
+      OAUTH_SERVICE_DID: did:web:app.slate.localtest.me%3A9443
+      OAUTH_ENCRYPTION_KEY_FILE: /run/suite-keys/oauth-encryption-key.base64
+      OAUTH_PRIVATE_KEY_FILE: /run/suite-keys/oauth-private-key.pem
+      OAUTH_IDENTITY_RETURN_ORIGINS: ${OAUTH_IDENTITY_RETURN_ORIGINS:-https://forum.slate.localtest.me:9443,https://meetings.slate.localtest.me:9443,https://chat.localhost:8443}
+      NODE_EXTRA_CA_CERTS: /gateway/caddy/pki/authorities/local/root.crt
+    volumes:
+      - gateway-data:/gateway:ro
+      - suite-keys:/run/suite-keys:ro
+    ports: !reset []
+    depends_on:
+      gateway:
+        condition: service_healthy
+      suite-keys:
+        condition: service_completed_successfully
+
+  web:
+    build:
+      args:
+        VITE_API_URL: https://app.slate.localtest.me:9443
+    ports: !reset []
+
+volumes:
+  gateway-data:
+  suite-keys:
+
+networks:
+  slate-suite:
+    external: true
+    name: slate-suite

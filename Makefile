@@ -9,7 +9,7 @@ ATPROTO_LIVE_INGESTION ?= false
 PNPM_VERSION ?= 10.33.0
 PNPM ?= pnpm
 
-.PHONY: help toolchain deps lexicons lexicons-check verify verify-integration fmt lint test test-backend test-web build build-backend build-web dev-backend dev-web compose-config compose-up compose-db compose-down compose-logs compose-reset db-shell fixture-author fixture-replay chapters-import caucuses-import registry-health ingest-atproto foundation-publish open-pilot-check
+.PHONY: help toolchain deps lexicons lexicons-check verify verify-integration suite-up suite-signin-check suite-down fmt lint test test-backend test-web build build-backend build-web dev-backend dev-web compose-config compose-up compose-db compose-down compose-logs compose-reset db-shell fixture-author fixture-replay chapters-import caucuses-import registry-health ingest-atproto foundation-publish open-pilot-check
 
 help:
 	@awk 'BEGIN {FS = ":.*##"; printf "Commands:\n"} /^[a-zA-Z0-9_-]+:.*##/ {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -34,6 +34,25 @@ verify: deps lexicons-check fmt lint test build compose-config open-pilot-check 
 verify-integration: verify ## Run the networked local PDS/Tap integration stack
 	docker compose -f deploy/local/docker-compose.yml up --build --abort-on-container-exit integration
 	sh deploy/local/restart-check.sh
+
+SUITE_COMPOSE = docker compose -p dsa-slate-suite -f deploy/local/docker-compose.yml -f deploy/local/suite.yml
+SUITE_CA = $${XDG_STATE_HOME:-$$HOME/.local/state}/dsa-slate/local-ca.crt
+
+suite-up: ## Start the local Foundation behind the HTTPS suite gateway on port 9443
+	docker network inspect slate-suite >/dev/null 2>&1 || docker network create slate-suite >/dev/null
+	$(SUITE_COMPOSE) up -d --build --wait gateway pds tap api tap-worker web
+	@ca="$(SUITE_CA)"; mkdir -p "$$(dirname "$$ca")" && \
+	  docker cp -q "$$($(SUITE_COMPOSE) ps -q gateway):/data/caddy/pki/authorities/local/root.crt" "$$ca" && \
+	  echo "Foundation:     https://app.slate.localtest.me:9443"; \
+	  echo "CA certificate: $$ca"; \
+	  echo "Test handle:    registry.test"
+
+suite-signin-check: ## Complete an identity sign-in for the test account against the suite stack
+	$(SUITE_COMPOSE) run --rm --no-deps -v "$(CURDIR)/scripts:/scripts:ro" --entrypoint node root-init \
+	  /scripts/local-identity-signin.mjs https://app.slate.localtest.me:9443 https://forum.slate.localtest.me:9443
+
+suite-down: ## Stop the suite stack and remove its containers and volumes
+	$(SUITE_COMPOSE) down --volumes --remove-orphans
 
 fmt: ## Run TypeScript format/typecheck pass
 	$(PNPM) -r --if-present run format
@@ -68,6 +87,7 @@ dev-web: ## Run Vite dev server
 compose-config: ## Validate Docker Compose config
 	docker compose config --quiet
 	docker compose -f deploy/local/docker-compose.yml config --quiet
+	docker compose -f deploy/local/docker-compose.yml -f deploy/local/suite.yml config --quiet
 	docker compose -f deploy/almaz-staging/docker-compose.yml config --no-interpolate --no-env-resolution --no-path-resolution --quiet
 
 compose-up: ## Start Postgres, API, and web with Docker Compose
