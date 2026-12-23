@@ -1,12 +1,12 @@
 #!/usr/bin/env sh
 set -eu
 
-env_file="${1:-deploy/almaz-staging/.env}"
-backup_dir="${BACKUP_DIR:-deploy/almaz-staging/backups}"
+env_file="${1:-deploy/staging/.env}"
+backup_dir="${BACKUP_DIR:-deploy/staging/backups}"
 api_port="${API_LOOPBACK_PORT:-18090}"
 pds_port="${PDS_LOOPBACK_PORT:-13000}"
 disk_usage_alert_percent="${DISK_USAGE_ALERT_PERCENT:-90}"
-compose="docker compose --env-file $env_file -f deploy/almaz-staging/docker-compose.yml"
+compose="docker compose --env-file $env_file -f deploy/staging/docker-compose.yml"
 
 $compose ps
 curl -fsS "http://127.0.0.1:$api_port/ready" >/dev/null

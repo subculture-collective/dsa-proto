@@ -73,10 +73,10 @@ Cargo.lock
 *.sqlite3
 postgres-data/
 *.sql.gz
-deploy/almaz/backups/
-deploy/almaz-staging/backups/
-deploy/almaz-staging/secrets/*
-!deploy/almaz-staging/secrets/README.md
+deploy/demo/backups/
+deploy/staging/backups/
+deploy/staging/secrets/*
+!deploy/staging/secrets/README.md
 
 # Terraform / infra
 .terraform/

@@ -88,7 +88,7 @@ compose-config: ## Validate Docker Compose config
 	docker compose config --quiet
 	docker compose -f deploy/local/docker-compose.yml config --quiet
 	docker compose -f deploy/local/docker-compose.yml -f deploy/local/suite.yml config --quiet
-	docker compose -f deploy/almaz-staging/docker-compose.yml config --no-interpolate --no-env-resolution --no-path-resolution --quiet
+	docker compose -f deploy/staging/docker-compose.yml config --no-interpolate --no-env-resolution --no-path-resolution --quiet
 
 compose-up: ## Start Postgres, API, and web with Docker Compose
 	docker compose up --build

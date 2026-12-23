@@ -1,10 +1,10 @@
 # Production Demo Safety Guards
 
-Status: implemented safety guard summary for the live Almaz demo. This remains a demo deployment, not a production civic registry.
+Status: implemented safety guard summary for the live production-server demo. This remains a demo deployment, not a production civic registry.
 
 This document maps the current prototype routes and workflows to safe deployment controls. The public deployment disables local fixture publishing and any local-only admin tooling.
 
-Live deployment target: <https://demo.dsaslate.us> on Almaz.
+Live deployment target: <https://demo.dsaslate.us> on the production server.
 
 ## Goal
 
@@ -14,7 +14,7 @@ Ship a read-only public demo without exposing local mutation tools or fixture im
 
 Production mode should fail closed.
 
-Almaz demo environment variables:
+Production-server demo environment variables:
 
 ```text
 NODE_ENV=production
@@ -72,12 +72,12 @@ Rules:
 
 ## Backend implementation checklist
 
-Implemented in the Almaz demo stack:
+Implemented in the production-server demo stack:
 
 - [x] Config parser fields exist for read-only mode, admin ingest, write gateway, write publish, fixture replay, memory fallback, and live ingestion.
-- [x] Local admin defaults to disabled in the Almaz demo.
+- [x] Local admin defaults to disabled in the production-server demo.
 - [x] `POST /api/admin/fixtures/ingest` is gated off in demo mode.
-- [x] `/api/write/*` is gated off in demo mode and blocked by the Almaz Caddy snippet.
+- [x] `/api/write/*` is gated off in demo mode and blocked by the production-server Caddy snippet.
 - [x] Tests prove demo mode blocks these routes.
 - [x] Demo mode still supports local development when enabled there.
 - [x] In-memory fallback is not used in the demo deployment.
@@ -88,7 +88,7 @@ Implemented in the Almaz demo stack:
 
 ## Frontend implementation checklist
 
-Implemented in the Almaz demo stack:
+Implemented in the production-server demo stack:
 
 - [x] Build-time/runtime config supports workbench mode vs read-only demo mode.
 - [x] Local publisher panels stay hidden unless local admin is enabled.
@@ -97,7 +97,7 @@ Implemented in the Almaz demo stack:
 
 ## Deployment checklist
 
-Implemented for Almaz demo:
+Implemented for production-server demo:
 
 - [x] Separate Postgres for the demo stack.
 - [x] No Compose database port exposed publicly.

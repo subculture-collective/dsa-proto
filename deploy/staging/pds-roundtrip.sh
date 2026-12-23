@@ -3,7 +3,7 @@ set -eu
 
 pds_url="${PDS_PUBLIC_URL:-https://pds-staging.dsaslate.com}"
 api_url="${APPVIEW_PUBLIC_URL:-https://api-staging.dsaslate.com}"
-secret_dir="${1:-deploy/almaz-staging/secrets}"
+secret_dir="${1:-deploy/staging/secrets}"
 password="$(tr -d '\n' < "$secret_dir/registry-account-password")"
 session_file="$secret_dir/registry-account.json"
 request_file="$secret_dir/.roundtrip-request.tmp"

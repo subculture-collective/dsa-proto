@@ -13,7 +13,7 @@ These documents describe the implemented `us.dsaslate.temp.*` AppView foundation
 - [local-demo.md](local-demo.md) — legacy demo and new local integration stack
 - [oauth-handoff.md](oauth-handoff.md) — one-time delegation OAuth handoff for external apps
 - [production-demo-safety-guards.md](production-demo-safety-guards.md) — preserved read-only demo controls
-- [../../deploy/almaz-staging/README.md](../../deploy/almaz-staging/README.md) — isolated staging runbook
+- [../../deploy/staging/README.md](../../deploy/staging/README.md) — isolated staging runbook
 
 ## Stable references
 

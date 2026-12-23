@@ -1,5 +1,5 @@
-# Add this site block to the Almaz Caddyfile after confirming the hostname.
-# Current Almaz Caddyfile path from the Almaz runbook:
+# Add this site block to the production-server Caddyfile after confirming the hostname.
+# Current production-server Caddyfile path from the production-server runbook:
 # /srv/apps/management/config/caddy/Caddyfile
 
 http://dsaslate.us {

@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 set -eu
 
-env_file="${1:-deploy/almaz-staging/.env}"
-backup_dir="${BACKUP_DIR:-deploy/almaz-staging/backups}"
+env_file="${1:-deploy/staging/.env}"
+backup_dir="${BACKUP_DIR:-deploy/staging/backups}"
 retention_days="${BACKUP_RETENTION_DAYS:-30}"
 mkdir -p "$backup_dir"
 chmod 700 "$backup_dir"
@@ -11,7 +11,7 @@ destination="$backup_dir/$timestamp"
 mkdir -p "$destination"
 chmod 700 "$destination"
 
-compose="docker compose --env-file $env_file -f deploy/almaz-staging/docker-compose.yml"
+compose="docker compose --env-file $env_file -f deploy/staging/docker-compose.yml"
 $compose exec -T postgres sh -lc 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB"' | gzip -9 > "$destination/appview.sql.gz"
 $compose exec -T pds tar -czf - -C /pds . > "$destination/pds-data.tar.gz"
 $compose exec -T tap tar -czf - -C /data . > "$destination/tap-data.tar.gz"

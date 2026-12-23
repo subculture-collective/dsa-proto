@@ -3,7 +3,7 @@ title: "DSA Slate foundation staging service change plan"
 created: "2026-07-09"
 updated: "2026-07-10"
 status: staging-live-foundation-published
-host: almaz
+host: production-server
 type: plan
 ---
 
@@ -11,11 +11,11 @@ type: plan
 
 ## Goal
 
-Deploy the provisional AT Protocol PDS, Tap, AppView, Postgres, and Events client without changing the existing read-only demo or exposing Almaz directly.
+Deploy the provisional AT Protocol PDS, Tap, AppView, Postgres, and Events client without changing the existing read-only demo or exposing the production server directly.
 
 ## Proposed placement
 
-- Host: `almaz`
+- Host: the production server
 - Compose root: an isolated checkout deployed as the `dsa-slate-foundation-staging` Compose project
 - Docker networks: `dsaslate_staging_edge` plus an internal-only staging private network
 - Host ports: loopback-only API, PDS, and web ports for monitoring and recovery
@@ -25,7 +25,7 @@ Deploy the provisional AT Protocol PDS, Tap, AppView, Postgres, and Events clien
 
 - Persistent volumes: PDS repositories/account state, Tap cursor state, and AppView Postgres
 - Databases: dedicated AppView Postgres; PDS and Tap maintain their own isolated state
-- Secrets: untracked `deploy/almaz-staging/secrets/` files with restrictive permissions
+- Secrets: untracked `deploy/staging/secrets/` files with restrictive permissions
 - Callers: Cloudflare Tunnel -> existing Caddy -> PDS/API/web; Tap -> PDS/relay; Tap worker -> Tap/Postgres
 
 ## Safety plan
@@ -38,7 +38,7 @@ Deploy the provisional AT Protocol PDS, Tap, AppView, Postgres, and Events clien
 
 ## Execution steps
 
-1. Verify live Almaz health, Docker networks, Caddy configuration, tunnel configuration path, capacity, and backup destination.
+1. Verify live production-server health, Docker networks, Caddy configuration, tunnel configuration path, capacity, and backup destination.
 2. Install the isolated stack and secrets, attach Caddy to `dsaslate_staging_edge`, validate configuration, then start services without public hostname routes.
 3. Verify loopback and internal-origin health, add tunnel routes, ask the DNS owner to publish identity/Lexicon TXT records, and perform public OAuth/PDS/Tap/AppView acceptance.
 
@@ -48,7 +48,7 @@ Deploy the provisional AT Protocol PDS, Tap, AppView, Postgres, and Events clien
 - Local origin: on-host readiness, PDS health, sync status, and Caddy Host-header probes
 - Public route: external HTTPS checks for PDS, API DID metadata, OAuth metadata, and Events web client
 - GPU: not applicable
-- Backup/docs: checksum-verified backup plus isolated restore drill and updated Almaz service inventory
+- Backup/docs: checksum-verified backup plus isolated restore drill and updated production-server service inventory
 
 ## Approval
 
@@ -57,7 +57,7 @@ Deploy the provisional AT Protocol PDS, Tap, AppView, Postgres, and Events clien
 
 ## Deployment checkpoint
 
-Verified on Almaz through 2026-07-10:
+Verified on the production server through 2026-07-10:
 
 - PDS, Tap, AppView API, web, and Postgres are healthy with reviewed PDS/Tap image digests.
 - Caddy is attached to `dsaslate_staging_edge`; staging Caddy routes validate and pass Host-header origin probes.
@@ -68,4 +68,4 @@ Verified on Almaz through 2026-07-10:
 - Registry-handle and Lexicon TXT records resolve publicly, all 23 canonical temporary Lexicons are published from the registry repository, and OAuth initiation redirects correctly for registry, self-publication, and delegation-management scopes.
 - Registry OAuth consent and canonical migration publication are complete. The current projection contains 762 provisional records, root enrollment remains one repository, cursor 773 is monotonic, and Tap backlog is zero.
 - An OAuth create/update/delete/tombstone round trip, concurrent migration startup, restart persistence, backup, restore, and monitor checks pass. Of 252 entities, 251 are `provisional`, one is intentionally `disputed`, and none are `official`.
-- Off-host backup scheduling, alert delivery, and host disk-capacity remediation remain. Almaz measured 93% filesystem use on 2026-07-10; shared Docker build cache is a major reclaimable category and must be handled under the host-wide maintenance scope.
+- Off-host backup scheduling, alert delivery, and host disk-capacity remediation remain. The production server measured 93% filesystem use on 2026-07-10; shared Docker build cache is a major reclaimable category and must be handled under the host-wide maintenance scope.

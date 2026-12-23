@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 set -eu
 
-env_file="${1:-deploy/almaz/.env}"
+env_file="${1:-deploy/demo/.env}"
 if [ ! -f "$env_file" ]; then
   echo "missing env file: $env_file" >&2
   exit 1
@@ -46,7 +46,7 @@ expect_spa_shell() {
   printf '%s' "$body" | grep -q '<div id="root"></div>'
 }
 
-compose_config="$(docker compose --env-file "$env_file" -f deploy/almaz/docker-compose.yml config)"
+compose_config="$(docker compose --env-file "$env_file" -f deploy/demo/docker-compose.yml config)"
 published_count="$(printf '%s' "$compose_config" | grep -c 'published:')"
 loopback_count="$(printf '%s' "$compose_config" | grep -c 'host_ip: 127.0.0.1')"
 if [ "$published_count" != "$loopback_count" ]; then
@@ -54,7 +54,7 @@ if [ "$published_count" != "$loopback_count" ]; then
   exit 1
 fi
 if printf '%s' "$compose_config" | grep -q 'target: 5432'; then
-  echo "postgres must not publish a host port in deploy/almaz/docker-compose.yml" >&2
+  echo "postgres must not publish a host port in deploy/demo/docker-compose.yml" >&2
   exit 1
 fi
 
@@ -74,4 +74,4 @@ if [ "${CHECK_PUBLIC_URL:-false}" = "true" ]; then
   expect_spa_shell "$public_base/"
 fi
 
-echo "Almaz demo smoke checks passed."
+echo "Demo smoke checks passed."

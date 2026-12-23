@@ -3,7 +3,7 @@ set -eu
 
 case "$#" in
   1)
-    env_file="deploy/almaz/.env"
+    env_file="deploy/demo/.env"
     backup_file="$1"
     ;;
   2)
@@ -35,4 +35,4 @@ fi
 tmp="$(mktemp -t dsa-proto-restore.XXXXXX.sql)"
 trap 'rm -f "$tmp"' EXIT
 gzip -cd "$backup_file" > "$tmp"
-docker compose --env-file "$env_file" -f deploy/almaz/docker-compose.yml exec -T postgres sh -lc 'psql -v ON_ERROR_STOP=1 --single-transaction -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < "$tmp"
+docker compose --env-file "$env_file" -f deploy/demo/docker-compose.yml exec -T postgres sh -lc 'psql -v ON_ERROR_STOP=1 --single-transaction -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < "$tmp"

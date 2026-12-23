@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 set -eu
 
-secret_dir="${1:-deploy/almaz-staging/secrets}"
+secret_dir="${1:-deploy/staging/secrets}"
 umask 077
 install -d -m 0700 "$secret_dir"
 

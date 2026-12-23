@@ -16,7 +16,7 @@ Nothing in this repository is official DSA infrastructure yet. All `us.dsaslate.
 - A generated, typed application client under `packages/foundation-client` with opaque-cursor helpers and structured errors.
 - ATProto OAuth with DPoP, encrypted Postgres session/state storage, private review operations, and PDS-selected URI/CID writes.
 - An isolated Events application for foundation-v1 staging, with public browsing plus OAuth-controlled event create/update/delete and explicit indexing progress; the legacy fixture dashboard remains a separate mode.
-- Isolated local and Almaz staging topology under `deploy/local` and `deploy/almaz-staging`; the existing `deploy/almaz` read-only demo is unchanged.
+- Isolated local and production-server staging topology under `deploy/local` and `deploy/staging`; the existing `deploy/demo` read-only demo is unchanged.
 
 ## Verification
 
@@ -44,7 +44,7 @@ Canonical XRPC queries and procedures live at `/xrpc/us.dsaslate.temp.*`. Dashbo
 
 Legacy unversioned fixture routes remain only for `demo.dsaslate.us` compatibility and have no v1 guarantee. Admin fixture ingest and the legacy bearer-token gateway are disabled by default; no enabled bearer credential ships in source.
 
-See [docs/dsa-atproto/README.md](docs/dsa-atproto/README.md), [the v1 read contract](docs/reference/foundation-read-contract-v1.md), [the write operations reference](docs/reference/write-operations.md), and [the Almaz staging runbook](deploy/almaz-staging/README.md).
+See [docs/dsa-atproto/README.md](docs/dsa-atproto/README.md), [the v1 read contract](docs/reference/foundation-read-contract-v1.md), [the write operations reference](docs/reference/write-operations.md), and [the production-server staging runbook](deploy/staging/README.md).
 
 ## License
 

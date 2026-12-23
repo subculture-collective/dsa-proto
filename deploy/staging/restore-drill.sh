@@ -6,7 +6,7 @@ if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
   exit 1
 fi
 backup_dir="$1"
-env_file="${2:-deploy/almaz-staging/.env}"
+env_file="${2:-deploy/staging/.env}"
 project="${RESTORE_PROJECT:-dsa-slate-foundation-restore-drill}"
 test -f "$backup_dir/SHA256SUMS"
 if command -v sha256sum >/dev/null 2>&1; then
@@ -18,7 +18,7 @@ else
   exit 1
 fi
 
-compose="docker compose -p $project --env-file $env_file -f deploy/almaz-staging/docker-compose.yml"
+compose="docker compose -p $project --env-file $env_file -f deploy/staging/docker-compose.yml"
 $compose up -d postgres
 trap '$compose down -v' EXIT
 attempt=0

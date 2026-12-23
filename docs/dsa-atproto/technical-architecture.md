@@ -37,6 +37,6 @@ The Node OAuth client implements PKCE/DPoP and requests the published permission
 
 ## Deployment
 
-`deploy/local` runs a separate PDS/Tap/AppView/web/Postgres integration topology. `deploy/almaz-staging` is isolated from `deploy/almaz` by Compose project, volumes, networks, secrets, loopback ports, and Caddy hosts. Only PDS, API/XRPC/OAuth/DID metadata, and web endpoints are public.
+`deploy/local` runs a separate PDS/Tap/AppView/web/Postgres integration topology. `deploy/staging` is isolated from `deploy/demo` by Compose project, volumes, networks, secrets, loopback ports, and Caddy hosts. Only PDS, API/XRPC/OAuth/DID metadata, and web endpoints are public.
 
 `make verify` is offline and deterministic. `make verify-integration` is networked and requires container images; browser OAuth/account-consent acceptance remains an explicit staging step.
