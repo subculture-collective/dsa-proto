@@ -12,7 +12,7 @@ This is a separate Compose project from `deploy/demo`, which remains the read-on
 6. Start the stack with `docker compose --env-file deploy/staging/.env -f deploy/staging/docker-compose.yml up -d --build`.
 7. Create the portable registry account on the staging PDS, preserve its `did:plc` recovery material offline, and update `PROVISIONAL_ROOT_DID`.
 8. Publish `_atproto.registry.pds-staging.dsaslate.com TXT "did=<registry-root-did>"` for the registry handle, then `_lexicon.temp.dsaslate.us TXT "did=<registry-root-did>"` only after the registry account and recovery material are verified. PDS account handles under `.pds-staging.dsaslate.com` use DNS TXT resolution and do not require wildcard HTTP ingress.
-9. Publish the Lexicon records and the canonical migrated dataset through the registry PDS. The operator flow is `/oauth/login?handle=registry.pds-staging.dsaslate.com&mode=registry`, followed by `make foundation-publish`; the AppView must learn these records from Tap, not direct SQL.
+9. Run `publish-lexicons.sh` to publish the Lexicon records. The PDS reads the registry permission set from them, so they come first. Then sign in as the registry at `/oauth/login?handle=registry.pds-staging.dsaslate.com&mode=registry` and publish the canonical migrated dataset with `docker compose --env-file deploy/staging/.env -f deploy/staging/docker-compose.yml exec api node dist/foundation-publish.js fixtures/records.json`; the AppView must learn these records from Tap, not direct SQL.
 
 Set `OAUTH_HANDOFF_RETURN_ORIGINS` to the comma-separated HTTPS origins allowed
 to receive delegation-management handoffs before recreating the AppView service.
