@@ -5,15 +5,16 @@ env_file="${1:-deploy/staging/.env}"
 backup_dir="${BACKUP_DIR:-deploy/staging/backups}"
 api_port="${API_LOOPBACK_PORT:-18090}"
 pds_port="${PDS_LOOPBACK_PORT:-13000}"
+bind_address="${BIND_ADDRESS:-127.0.0.1}"
 disk_usage_alert_percent="${DISK_USAGE_ALERT_PERCENT:-90}"
 compose="docker compose --env-file $env_file -f deploy/staging/docker-compose.yml"
 
 $compose ps
-curl -fsS "http://127.0.0.1:$api_port/ready" >/dev/null
-sync_json="$(curl -fsS "http://127.0.0.1:$api_port/api/v1/sync/status")"
+curl -fsS "http://$bind_address:$api_port/ready" >/dev/null
+sync_json="$(curl -fsS "http://$bind_address:$api_port/api/v1/sync/status")"
 echo "$sync_json"
 test "$(printf '%s' "$sync_json" | jq -r '.data.desynchronizedRepoCount')" = "0" || { echo "desynchronized repositories detected" >&2; exit 1; }
-curl -fsS "http://127.0.0.1:$pds_port/xrpc/_health" >/dev/null
+curl -fsS "http://$bind_address:$pds_port/xrpc/_health" >/dev/null
 $compose exec -T postgres sh -lc 'pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"' >/dev/null
 $compose exec -T postgres sh -lc 'test "$(psql -At -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select count(*) from review_operations_v1 where status = '\''failed'\''")" = 0' || { echo "failed review publications detected" >&2; exit 1; }
 $compose exec -T tap sh -lc 'auth="$(printf "admin:%s" "$TAP_ADMIN_PASSWORD" | base64 | tr -d "\n")"; wget -qO- --header="Authorization: Basic $auth" http://tap:2480/stats/outbox-buffer'

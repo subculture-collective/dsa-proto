@@ -8,7 +8,7 @@ This is a separate Compose project from `deploy/demo`, which remains the read-on
 2. Keep the zone encryption posture at Full (strict) for non-tunnel origins. These staging routes use the encrypted tunnel to the production server and plain HTTP only on the private Docker hop from `cloudflared` to Caddy, so they do not require a new public origin certificate or host port.
 3. Copy `.env.example` to untracked `.env`. Replace PDS and Tap images with reviewed digest-pinned images.
 4. Run `sh deploy/staging/bootstrap-secrets.sh` once to create missing service secrets, then follow `secrets/README.md` for custody and backup. The script never replaces existing keys, sets files to `0600`, and keeps the directory at `0700`.
-5. Add `Caddyfile` to the existing Caddy configuration, attach the Caddy container to `dsaslate_staging_edge`, validate the complete Caddy configuration, and reload Caddy. The staging site addresses intentionally begin with `http://` because Cloudflare already terminates public TLS before the private Caddy hop.
+5. If Caddy runs on another server, skip to "Two servers" below. Otherwise add `Caddyfile` to the existing Caddy configuration, attach the Caddy container to `dsaslate_staging_edge`, validate the complete Caddy configuration, and reload Caddy. The staging site addresses intentionally begin with `http://` because Cloudflare already terminates public TLS before the private Caddy hop.
 6. Start the stack with `docker compose --env-file deploy/staging/.env -f deploy/staging/docker-compose.yml up -d --build`.
 7. Create the portable registry account on the staging PDS, preserve its `did:plc` recovery material offline, and update `PROVISIONAL_ROOT_DID`.
 8. Publish `_atproto.registry.pds-staging.dsaslate.com TXT "did=<registry-root-did>"` for the registry handle, then `_lexicon.temp.dsaslate.us TXT "did=<registry-root-did>"` only after the registry account and recovery material are verified. PDS account handles under `.pds-staging.dsaslate.com` use DNS TXT resolution and do not require wildcard HTTP ingress.
@@ -31,6 +31,27 @@ After the real root DID is configured and the Tap worker is running, `pds-roundt
 Root-only staging sets Tap's relay URL to the authoritative staging PDS so commit delivery is immediate and deterministic. Before enrolling repositories hosted by other PDSs, expand synchronization to a public relay or additional Tap feed and rerun gap/recovery acceptance.
 
 The PDS and AppView API use explicit Cloudflare resolvers inside their containers. The production server's primary Docker upstream resolver currently times out before the PDS's DID-resolution deadline; this per-service override preserves Docker service discovery and avoids changing host-wide DNS.
+
+### Two servers
+
+The stack can run on one server while Caddy and the tunnel run on another.
+
+1. Set `BIND_ADDRESS` in `.env` to this server's private address. Compose then publishes the PDS, API and web ports there instead of on loopback.
+2. Before starting the stack, add a firewall rule that lets only the Caddy server reach those three ports. Docker publishes ports past the host's normal firewall, so put the rule in the `DOCKER-USER` chain.
+3. In the Caddy server's copy of `Caddyfile`, replace `pds:3000`, `api:8080` and `web:80` with the private address and the three ports. No shared Docker network is needed.
+4. Give `monitor.sh` the same `BIND_ADDRESS`.
+
+### Accounts
+
+The PDS is public, so it takes new accounts only with an invitation. `create-registry-account.sh` makes a single-use one with the PDS administrator password. To add a test member, run it again with another handle, address and directory:
+
+```sh
+REGISTRY_HANDLE=member.pds-staging.dsaslate.com REGISTRY_EMAIL=member@dsaslate.com \
+  PDS_ENV_FILE=deploy/staging/secrets/pds.env \
+  sh deploy/staging/create-registry-account.sh deploy/staging/secrets/member
+```
+
+Each handle needs its own TXT record, `_atproto.<handle>` with `did=<did>`.
 
 ## Operations
 
