@@ -56,7 +56,7 @@ Each handle needs its own TXT record, `_atproto.<handle>` with `did=<did>`. The 
 ## Operations
 
 - Run `backup.sh` daily and set `BACKUP_REMOTE` to encrypted off-host storage. `BACKUP_RECOVERY_ARCHIVE` may point to a separately encrypted recovery bundle.
-- Run `restore-drill.sh` on a schedule; it verifies checksums and restores AppView Postgres into a disposable Compose project.
+- Run `restore-drill.sh` on a schedule; it verifies checksums and restores AppView Postgres into a disposable Compose project. That project has its own private network, so the running services never see its database. Set `RESTORE_SUBNET` if `10.252.94.0/28` is taken.
 - Run `monitor.sh` from the host monitor. It checks API/PDS/database health, AppView sync state, Tap backlog, and backup age. Alert on any nonzero exit and separately collect 5xx, disk, DID-resolution, and audit-log metrics.
 - The Cloudflare Tunnel exposes only the Caddy host routes for PDS, API/XRPC/OAuth/DID metadata, and web traffic. Loopback ports are for on-host monitoring and recovery only; Postgres and Tap worker ports remain private.
 

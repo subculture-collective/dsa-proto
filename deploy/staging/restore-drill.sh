@@ -18,11 +18,16 @@ else
   exit 1
 fi
 
+# The live stack keeps its own range; the drill needs a different one.
+PRIVATE_SUBNET="${RESTORE_SUBNET:-10.252.94.0/28}"
+export PRIVATE_SUBNET
+
 compose="docker compose -p $project --env-file $env_file -f deploy/staging/docker-compose.yml"
 $compose up -d postgres
 trap '$compose down -v' EXIT
 attempt=0
-until $compose exec -T postgres sh -lc 'pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"' >/dev/null 2>&1; do
+# Over TCP: on first start the image runs a socket-only setup server that restarts.
+until $compose exec -T postgres sh -lc 'pg_isready -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' >/dev/null 2>&1; do
   attempt=$((attempt + 1))
   test "$attempt" -lt 60 || { echo "restore database did not become ready" >&2; exit 1; }
   sleep 1

@@ -31,6 +31,7 @@ if [ -n "${BACKUP_RECOVERY_ARCHIVE:-}" ]; then
   cp "$BACKUP_RECOVERY_ARCHIVE" "$destination/recovery-material.encrypted"
   chmod 600 "$destination/recovery-material.encrypted"
 fi
+chmod 600 "$destination"/*
 if [ -n "${BACKUP_REMOTE:-}" ]; then
   rsync -a -- "$destination/" "$BACKUP_REMOTE/$timestamp/"
 fi
