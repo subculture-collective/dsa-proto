@@ -32,7 +32,8 @@ status="$(curl -sS -o "$response_file" -w '%{http_code}' -X POST \
   -H 'content-type: application/json' --data-binary "@$request_file" \
   "$pds_url/xrpc/com.atproto.server.createAccount")"
 
-if [ "$status" = 400 ] || [ "$status" = 409 ]; then
+# Resume an account this script made earlier. Any other refusal, such as a reserved handle, is reported below.
+if [ "$status" = 400 ] && jq -r '.message // ""' "$response_file" | grep -q 'already taken'; then
   jq -n --arg identifier "$handle" --arg password "$password" \
     '{identifier: $identifier, password: $password}' > "$request_file"
   status="$(curl -sS -o "$response_file" -w '%{http_code}' -X POST \

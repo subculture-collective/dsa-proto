@@ -46,12 +46,12 @@ The stack can run on one server while Caddy and the tunnel run on another.
 The PDS is public, so it takes new accounts only with an invitation. `create-registry-account.sh` makes a single-use one with the PDS administrator password. To add a test member, run it again with another handle, address and directory:
 
 ```sh
-REGISTRY_HANDLE=member.pds-staging.dsaslate.com REGISTRY_EMAIL=member@dsaslate.com \
+REGISTRY_HANDLE=test-member.pds-staging.dsaslate.com REGISTRY_EMAIL=test-member@dsaslate.com \
   PDS_ENV_FILE=deploy/staging/secrets/pds.env \
-  sh deploy/staging/create-registry-account.sh deploy/staging/secrets/member
+  sh deploy/staging/create-registry-account.sh deploy/staging/secrets/test-member
 ```
 
-Each handle needs its own TXT record, `_atproto.<handle>` with `did=<did>`.
+Each handle needs its own TXT record, `_atproto.<handle>` with `did=<did>`. The PDS reserves some common names, such as `member`.
 
 ## Operations
 
