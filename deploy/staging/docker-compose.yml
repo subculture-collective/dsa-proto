@@ -102,6 +102,10 @@ services:
         VITE_API_URL: https://api-staging.dsaslate.com
         VITE_DEMO_READ_ONLY: "false"
         VITE_FOUNDATION_V1: "true"
+        VITE_SUITE_ORG_NAME: DSA Slate
+        VITE_SUITE_THEME: dsa
+        # Add chat when chat-staging is up.
+        VITE_SUITE_APPS: '[{"id":"directory","label":"Directory","href":"https://app-staging.dsaslate.com/"},{"id":"forum","label":"Forum","href":"https://forum-staging.dsaslate.com/"},{"id":"meetings","label":"Meetings","href":"https://meetings-staging.dsaslate.com/"}]'
     ports:
       - "${BIND_ADDRESS:-127.0.0.1}:${WEB_LOOPBACK_PORT:-18091}:80"
     restart: unless-stopped
@@ -113,12 +117,17 @@ volumes:
   pds-data:
   tap-data:
 
+# Small fixed ranges: Docker's default takes one of about 30 large ranges per network and
+# a shared host runs out of them.
 networks:
   edge:
     name: dsaslate_staging_edge
+    ipam: { config: [{ subnet: "${EDGE_SUBNET:-10.252.92.0/28}" }] }
+  # No fixed name: the restore drill runs a second project from this file and must not
+  # put its database on the live stack's network.
   private:
-    name: dsaslate_staging_private
     internal: true
+    ipam: { config: [{ subnet: "${PRIVATE_SUBNET:-10.252.93.0/28}" }] }
 
 secrets:
   oauth_encryption_key:

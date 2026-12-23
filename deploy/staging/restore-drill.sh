@@ -18,6 +18,10 @@ else
   exit 1
 fi
 
+# The live stack keeps its own range; the drill needs a different one.
+PRIVATE_SUBNET="${RESTORE_SUBNET:-10.252.94.0/28}"
+export PRIVATE_SUBNET
+
 compose="docker compose -p $project --env-file $env_file -f deploy/staging/docker-compose.yml"
 $compose up -d postgres
 trap '$compose down -v' EXIT
