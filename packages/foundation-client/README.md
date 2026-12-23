@@ -9,7 +9,7 @@ files plus standard package metadata, this README, and the license; `dist/` is
 built deterministically by `prepack`.
 
 The GPL-3.0-only corresponding source is maintained in the public
-[`dsa-proto` repository](https://git.subcult.tv/patrickfanella/dsa-proto/src/branch/main/packages/foundation-client).
+[`dsa-proto` repository](https://github.com/subculture-collective/dsa-proto/tree/main/packages/foundation-client).
 Each published version must reference its immutable release commit or tag.
 
 ```ts
@@ -44,7 +44,7 @@ Consumers must display provenance, authority, lifecycle, and workflow status sep
 
 ## Releasing
 
-GitHub Actions publishes this package to the registry in its `publishConfig` when a matching tag is pushed. Pull requests that touch `packages/` only build and pack it.
+GitHub Actions publishes this package to the registry in its `publishConfig` when a matching tag is pushed. Pull requests that touch `packages/` build it and publish it as a dry run.
 
 1. In a pull request, raise `version` in this `package.json` and merge it.
 2. Tag the merge commit on `main` with the package directory and the new version, then push the tag:
