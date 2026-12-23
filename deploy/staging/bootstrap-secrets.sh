@@ -25,7 +25,7 @@ if [ ! -f "$secret_dir/pds.env" ]; then
     'PDS_DATA_DIRECTORY=/pds' \
     'PDS_BLOBSTORE_DISK_LOCATION=/pds/blocks' \
     'PDS_DID_PLC_URL=https://plc.directory' \
-    'PDS_INVITE_REQUIRED=false' \
+    'PDS_INVITE_REQUIRED=true' \
     'PDS_RATE_LIMITS_ENABLED=true' \
     "PDS_JWT_SECRET=$(openssl rand -hex 32)" \
     "PDS_DPOP_SECRET=$(openssl rand -hex 32)" \

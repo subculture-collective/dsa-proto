@@ -8,6 +8,7 @@ secret_dir="${1:-deploy/staging/secrets}"
 password_file="$secret_dir/registry-account-password"
 session_file="$secret_dir/registry-account.json"
 did_file="$secret_dir/registry-root.did"
+pds_env_file="${PDS_ENV_FILE:-$secret_dir/pds.env}"
 umask 077
 install -d -m 0700 "$secret_dir"
 
@@ -19,13 +20,20 @@ password="$(tr -d '\n' < "$password_file")"
 
 request_file="$secret_dir/.registry-request.tmp"
 response_file="$secret_dir/.registry-response.tmp"
-jq -n --arg email "$email" --arg handle "$handle" --arg password "$password" \
-  '{email: $email, handle: $handle, password: $password}' > "$request_file"
+# The PDS takes new accounts only with an invitation, and only its administrator can make one.
+# The password goes to curl on standard input so it never shows in the process list.
+invite="$(sed -n 's/^PDS_ADMIN_PASSWORD=\(.*\)$/user = "admin:\1"/p' "$pds_env_file" \
+  | curl -fsS -K - -X POST -H 'content-type: application/json' --data '{"useCount":1}' \
+      "$pds_url/xrpc/com.atproto.server.createInviteCode" \
+  | jq -er '.code')"
+jq -n --arg email "$email" --arg handle "$handle" --arg password "$password" --arg invite "$invite" \
+  '{email: $email, handle: $handle, password: $password, inviteCode: $invite}' > "$request_file"
 status="$(curl -sS -o "$response_file" -w '%{http_code}' -X POST \
   -H 'content-type: application/json' --data-binary "@$request_file" \
   "$pds_url/xrpc/com.atproto.server.createAccount")"
 
-if [ "$status" = 400 ] || [ "$status" = 409 ]; then
+# Resume an account this script made earlier. Any other refusal, such as a reserved handle, is reported below.
+if [ "$status" = 400 ] && jq -r '.message // ""' "$response_file" | grep -q 'already taken'; then
   jq -n --arg identifier "$handle" --arg password "$password" \
     '{identifier: $identifier, password: $password}' > "$request_file"
   status="$(curl -sS -o "$response_file" -w '%{http_code}' -X POST \

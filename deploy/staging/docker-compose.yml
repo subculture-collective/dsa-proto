@@ -12,6 +12,7 @@ services:
       timeout: 5s
       retries: 10
     restart: unless-stopped
+    mem_limit: 512m
     networks: [private]
 
   pds:
@@ -21,8 +22,9 @@ services:
     volumes:
       - pds-data:/pds
     ports:
-      - "127.0.0.1:${PDS_LOOPBACK_PORT:-13000}:3000"
+      - "${BIND_ADDRESS:-127.0.0.1}:${PDS_LOOPBACK_PORT:-13000}:3000"
     restart: unless-stopped
+    mem_limit: 512m
     networks: [edge, private]
 
   tap:
@@ -38,6 +40,7 @@ services:
     volumes:
       - tap-data:/data
     restart: unless-stopped
+    mem_limit: 512m
     networks: [edge, private]
 
   api:
@@ -70,8 +73,9 @@ services:
       postgres:
         condition: service_healthy
     ports:
-      - "127.0.0.1:${API_LOOPBACK_PORT:-18090}:8080"
+      - "${BIND_ADDRESS:-127.0.0.1}:${API_LOOPBACK_PORT:-18090}:8080"
     restart: unless-stopped
+    mem_limit: 512m
     networks: [edge, private]
 
   tap-worker:
@@ -87,6 +91,7 @@ services:
       PROVISIONAL_ROOT_DID: ${PROVISIONAL_ROOT_DID:?set PROVISIONAL_ROOT_DID}
     depends_on: [tap, api]
     restart: unless-stopped
+    mem_limit: 384m
     networks: [edge, private]
 
   web:
@@ -98,8 +103,9 @@ services:
         VITE_DEMO_READ_ONLY: "false"
         VITE_FOUNDATION_V1: "true"
     ports:
-      - "127.0.0.1:${WEB_LOOPBACK_PORT:-18091}:80"
+      - "${BIND_ADDRESS:-127.0.0.1}:${WEB_LOOPBACK_PORT:-18091}:80"
     restart: unless-stopped
+    mem_limit: 64m
     networks: [edge]
 
 volumes:
