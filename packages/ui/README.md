@@ -45,4 +45,4 @@ Headings use Roboto Slab (variable, Apache-2.0) through `@fontsource-variable/ro
 
 The DSA logo and the licensed DSA fonts (Manifold DSA, Styrene, Klima) are not part of this package: the DSA brand guide limits them to official DSA business and this repository is public. A deployment that holds the right supplies them itself, for example on sign-in and landing pages.
 
-The GPL-3.0-only source is in [`dsa-proto`](https://git.subcult.tv/patrickfanella/dsa-proto/src/branch/main/packages/ui). Publishing happens from a `ui-v<version>` tag.
+The GPL-3.0-only source is in [`dsa-proto`](https://github.com/subculture-collective/dsa-proto/tree/main/packages/ui). Publishing happens from a `ui-v<version>` tag.

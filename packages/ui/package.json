@@ -1,11 +1,11 @@
 {
   "name": "@dsaslate/ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Suite design tokens and shared header for the DSA Slate apps",
   "license": "GPL-3.0-only",
   "repository": {
     "type": "git",
-    "url": "https://git.subcult.tv/patrickfanella/dsa-proto.git",
+    "url": "https://github.com/subculture-collective/dsa-proto.git",
     "directory": "packages/ui"
   },
   "type": "module",

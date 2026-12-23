@@ -2,7 +2,7 @@ name: Publish packages
 
 # A tag named <package-directory>-v<version>, such as foundation-client-v0.2.1,
 # publishes packages/<package-directory> to the registry in its publishConfig.
-# Pull requests that touch packages/ only build and pack them.
+# Pull requests that touch packages/ build them and publish as a dry run.
 on:
   push:
     tags: ['*-v*']
@@ -35,12 +35,12 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Build and pack every package
+      - name: Build every package and publish it as a dry run
         run: |
+          # npm refuses a version the registry already has, even in a dry run, so use one it cannot have.
           for dir in packages/*/; do
-            pnpm --dir "$dir" pack --pack-destination "$RUNNER_TEMP/packs"
+            (cd "$dir" && npm pkg set version=999.0.0 && pnpm publish --no-git-checks --dry-run)
           done
-          ls -l "$RUNNER_TEMP/packs"
 
   publish:
     name: Publish tagged package
@@ -77,6 +77,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Publish
+        # Not `pnpm --dir <package> publish`: pnpm hands the directory on to npm, which refuses it.
+        working-directory: ${{ steps.package.outputs.dir }}
         env:
           GITEA_NPM_TOKEN: ${{ secrets.GITEA_NPM_TOKEN }}
         run: |
@@ -87,4 +89,4 @@ jobs:
           # Single quotes keep the reference literal; pnpm reads the token from the environment.
           # shellcheck disable=SC2016
           echo '//git.subcult.tv/api/packages/subculture-collective/npm/:_authToken=${GITEA_NPM_TOKEN}' >> "$HOME/.npmrc"
-          pnpm --dir "${{ steps.package.outputs.dir }}" publish --no-git-checks
+          pnpm publish --no-git-checks
