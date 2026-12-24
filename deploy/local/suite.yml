@@ -65,6 +65,13 @@ services:
     volumes:
       - gateway-data:/gateway:ro
 
+  tap:
+    environment:
+      # Tap reads a repository from its PDS through the gateway. Go adds this folder to the system's certificates.
+      SSL_CERT_DIR: /gateway/caddy/pki/authorities/local
+    volumes:
+      - gateway-data:/gateway:ro
+
   api:
     environment:
       ENABLE_OAUTH: "true"
