@@ -22,6 +22,7 @@ services:
           - app.slate.localtest.me
           - forum.slate.localtest.me
           - meetings.slate.localtest.me
+          - membership.slate.localtest.me
       slate-suite:
         aliases: *suite-hosts
 
@@ -74,7 +75,7 @@ services:
       OAUTH_SERVICE_DID: did:web:app.slate.localtest.me%3A9443
       OAUTH_ENCRYPTION_KEY_FILE: /run/suite-keys/oauth-encryption-key.base64
       OAUTH_PRIVATE_KEY_FILE: /run/suite-keys/oauth-private-key.pem
-      OAUTH_IDENTITY_RETURN_ORIGINS: ${OAUTH_IDENTITY_RETURN_ORIGINS:-https://forum.slate.localtest.me:9443,https://meetings.slate.localtest.me:9443,https://chat.localhost:8443}
+      OAUTH_IDENTITY_RETURN_ORIGINS: ${OAUTH_IDENTITY_RETURN_ORIGINS:-https://forum.slate.localtest.me:9443,https://meetings.slate.localtest.me:9443,https://membership.slate.localtest.me:9443,https://chat.localhost:8443}
       NODE_EXTRA_CA_CERTS: /gateway/caddy/pki/authorities/local/root.crt
     volumes:
       - gateway-data:/gateway:ro
