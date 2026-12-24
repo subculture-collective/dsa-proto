@@ -18,7 +18,7 @@ Set `OAUTH_HANDOFF_RETURN_ORIGINS` to the comma-separated HTTPS origins allowed
 to receive delegation-management handoffs before recreating the AppView service.
 Set `OAUTH_IDENTITY_RETURN_ORIGINS` the same way to the HTTPS origins of the
 apps that sign members in through the identity-only handoff, such as the forum,
-chat and meetings. Each app's audience and return URI must use one of these
+chat, meetings and the membership service. Each app's audience and return URI must use one of these
 origins. The two lists are separate, and an empty list rejects every request
 for that flow.
 

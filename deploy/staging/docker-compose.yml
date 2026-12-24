@@ -104,8 +104,7 @@ services:
         VITE_FOUNDATION_V1: "true"
         VITE_SUITE_ORG_NAME: DSA Slate
         VITE_SUITE_THEME: dsa
-        # Add chat when chat-staging is up.
-        VITE_SUITE_APPS: '[{"id":"directory","label":"Directory","href":"https://app-staging.dsaslate.com/"},{"id":"forum","label":"Forum","href":"https://forum-staging.dsaslate.com/"},{"id":"meetings","label":"Meetings","href":"https://meetings-staging.dsaslate.com/"}]'
+        VITE_SUITE_APPS: '[{"id":"directory","label":"Directory","href":"https://app-staging.dsaslate.com/"},{"id":"forum","label":"Forum","href":"https://forum-staging.dsaslate.com/"},{"id":"chat","label":"Chat","href":"https://chat-staging.dsaslate.com/"},{"id":"meetings","label":"Meetings","href":"https://meetings-staging.dsaslate.com/"}]'
     ports:
       - "${BIND_ADDRESS:-127.0.0.1}:${WEB_LOOPBACK_PORT:-18091}:80"
     restart: unless-stopped
