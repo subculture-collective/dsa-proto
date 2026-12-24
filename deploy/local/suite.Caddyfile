@@ -22,3 +22,7 @@ forum.slate.localtest.me:9443 {
 meetings.slate.localtest.me:9443 {
 	reverse_proxy meetings-web:8080
 }
+
+membership.slate.localtest.me:9443 {
+	reverse_proxy membership:8080
+}

@@ -18,8 +18,9 @@ The default Tap image is intentionally local-only. Pin `TAP_IMAGE` and `PDS_IMAG
 | `https://pds.slate.localtest.me:9443` | PDS |
 | `https://forum.slate.localtest.me:9443` | The forum, from container `forum:8080` on the `slate-suite` network |
 | `https://meetings.slate.localtest.me:9443` | Meetings, from container `meetings-web:8080` on the `slate-suite` network |
+| `https://membership.slate.localtest.me:9443` | The private membership service, from container `membership:8080` on the `slate-suite` network |
 
-`localtest.me` is public DNS that resolves every name to `127.0.0.1`. The Foundation cannot use `.localhost` or `.test` names, because the PDS refuses OAuth client IDs under those TLDs. Containers never look these names up in public DNS; the gateway's network aliases answer them. Without internet access, add the four names to `/etc/hosts` as `127.0.0.1`. The PDS still needs the internet to reach `plc.directory`.
+`localtest.me` is public DNS that resolves every name to `127.0.0.1`. The Foundation cannot use `.localhost` or `.test` names, because the PDS refuses OAuth client IDs under those TLDs. Containers never look these names up in public DNS; the gateway's network aliases answer them. Without internet access, add the five names to `/etc/hosts` as `127.0.0.1`. The PDS still needs the internet to reach `plc.directory`.
 
 `make suite-up` prints:
 
@@ -30,11 +31,11 @@ The default Tap image is intentionally local-only. Pin `TAP_IMAGE` and `PDS_IMAG
 
 `make suite-down` removes this stack's containers and volumes. It leaves the `slate-suite` network, because other repositories may still be attached to it.
 
-The identity sign-in accepts return origins for the forum, meetings and chat (`https://chat.localhost:8443`, dsa-signal's own local gateway). Set `OAUTH_IDENTITY_RETURN_ORIGINS` to change the list.
+The identity sign-in accepts return origins for the forum, meetings, membership and chat (`https://chat.localhost:8443`, dsa-signal's own local gateway). Set `OAUTH_IDENTITY_RETURN_ORIGINS` to change the list.
 
 ### Pointing another repository at this stack
 
-1. **Join the network.** Run the app's container on the external Docker network `slate-suite`, under the name the gateway expects (`forum` or `meetings-web`, on port 8080). Its origin is then `https://forum.slate.localtest.me:9443` or `https://meetings.slate.localtest.me:9443`. `make suite-up` creates the network; `docker network create slate-suite` creates it without the stack.
+1. **Join the network.** Run the app's container on the external Docker network `slate-suite`, under the name the gateway expects (`forum`, `meetings-web` or `membership`, on port 8080). Its origin is then the one in the table above. `make suite-up` creates the network; `docker network create slate-suite` creates it without the stack.
 2. **Set the URLs.** Set `FOUNDATION_BASE_URL=https://app.slate.localtest.me:9443`, and set the app's own public origin to its suite origin.
 3. **Trust the CA.** In every Node container that calls the Foundation, mount the CA certificate and point `NODE_EXTRA_CA_CERTS` at it. Without it, Node fails with `UNABLE_TO_GET_ISSUER_CERT_LOCALLY`.
 4. **Browser.** Import the CA certificate into the browser, or accept its warning.
